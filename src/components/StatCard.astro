@@ -3,14 +3,25 @@ import type { StatItem } from '../content/home';
 
 interface Props {
   item: StatItem;
+  stagger?: number;
 }
 
-const { item } = Astro.props;
+const { item, stagger = 0 } = Astro.props;
 ---
 
-<div class="stat-card animate-on-scroll" id={item.id}>
-  <div class="stat-card__number" data-count={item.displayValue ? undefined : item.value}>
-    {item.displayValue ?? item.value}
+<div class="stat-card animate-on-scroll" id={item.id} style={`--stagger: ${stagger};`}>
+  <div class="stat-card__top">
+    <span class="stat-card__index">{item.index}</span>
+    <span class="stat-card__pulse" aria-hidden="true"></span>
+  </div>
+  <div
+    class="stat-card__number"
+    data-count-target={item.countTarget}
+    data-count-prefix={item.countPrefix}
+    data-count-decimals={item.countDecimals}
+    data-count-suffix={item.countSuffix}
+  >
+    {item.displayValue}
   </div>
   <div class="stat-card__label">{item.label}</div>
   <div class="stat-card__sublabel">{item.sublabel}</div>

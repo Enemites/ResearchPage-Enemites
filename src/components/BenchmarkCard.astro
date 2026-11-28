@@ -3,27 +3,173 @@ import type { BenchmarkItem } from '../content/home';
 
 interface Props {
   item: BenchmarkItem;
+  stagger?: number;
 }
 
-const { item } = Astro.props;
+const { item, stagger = 0 } = Astro.props;
+const spanClass = item.span === 'wide' ? 'benchmark-card--wide' : 'benchmark-card--compact';
 ---
 
-<div class="benchmark-card animate-on-scroll" id={item.id}>
-  <div class="benchmark-card__header">
-    <div class="benchmark-card__icon">{item.number}</div>
-    <span class="benchmark-card__label">{item.label}</span>
+<article class:list={['benchmark-card', spanClass, 'animate-on-scroll']} id={item.id} style={`--stagger: ${stagger};`}>
+  <div class="benchmark-card__core">
+    <div class="benchmark-card__header">
+      <span class="benchmark-card__icon">{item.number}</span>
+      <span class="benchmark-card__label">{item.label}</span>
+    </div>
+
+    <div class="benchmark-card__metric-row">
+      <div class="benchmark-card__metric">
+        <span class="benchmark-card__metric-value">{item.metricValue}</span>
+        <span class="benchmark-card__metric-unit">{item.metricUnit}</span>
+      </div>
+    </div>
+
+    <h3 class="benchmark-card__title">{item.title}</h3>
+    <p class="benchmark-card__description">{item.description}</p>
+
+    <div class="benchmark-card__visual" aria-hidden="true">
+      {
+        item.chartType === 'vram-curve' && (
+          <svg viewBox="0 0 360 88" class="bench-svg">
+            <line x1="20" y1="70" x2="340" y2="70" stroke="#D5D0C4" stroke-width="1" />
+            <line x1="20" y1="22" x2="340" y2="22" stroke="#D5D0C4" stroke-width="1" stroke-dasharray="3 3" />
+            <path
+              d="M 30 22 L 105 46 L 180 56 L 255 61 L 330 66"
+              fill="none"
+              stroke="#A64B31"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="bench-svg__line"
+            />
+            <path
+              d="M 30 22 L 105 46 L 180 56 L 255 61 L 330 66 L 330 70 L 30 70 Z"
+              fill="url(#vramGrad)"
+              opacity="0.22"
+            />
+            <defs>
+              <linearGradient id="vramGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#A64B31" />
+                <stop offset="100%" stop-color="#A64B31" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <line x1="255" y1="57" x2="255" y2="22" stroke="#B84237" stroke-width="1" stroke-dasharray="2 2" />
+            <circle cx="255" cy="22" r="3" fill="#B84237" />
+            <text x="255" y="13" fill="#B84237" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">
+              CF-2 Rebound: 758 MB
+            </text>
+            <circle cx="30" cy="22" r="3" fill="#272C27" />
+            <circle cx="105" cy="46" r="2.5" fill="#A64B31" />
+            <circle cx="180" cy="56" r="2.5" fill="#A64B31" />
+            <circle cx="255" cy="61" r="2.5" fill="#A64B31" />
+            <circle cx="330" cy="66" r="3.5" fill="#A64B31" />
+            <text x="30" y="83" fill="#62675E" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">K=1</text>
+            <text x="105" y="83" fill="#62675E" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">K=2</text>
+            <text x="180" y="83" fill="#62675E" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">K=3</text>
+            <text x="255" y="83" fill="#62675E" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">K=4</text>
+            <text x="330" y="83" fill="#272C27" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" text-anchor="middle">K=6</text>
+          </svg>
+        )
+      }
+
+      {
+        item.chartType === 'pipeline-bars' && (
+          <div class="bench-timeline">
+            <div class="bench-timeline__row">
+              <div class="bench-timeline__meta">
+                <span>Sync Global BP</span>
+                <span>41.82 ms</span>
+              </div>
+              <div class="bench-timeline__track">
+                <div class="bench-timeline__fill bench-timeline__fill--muted" data-width="100%">
+                  <span class="bench-timeline__bubble">Bubble Stall</span>
+                </div>
+              </div>
+            </div>
+            <div class="bench-timeline__row">
+              <div class="bench-timeline__meta">
+                <strong>SPRINT-LP Async</strong>
+                <strong>16.96 ms (2.47x)</strong>
+              </div>
+              <div class="bench-timeline__track">
+                <div class="bench-timeline__fill bench-timeline__fill--ink" data-width="40.5%"></div>
+              </div>
+            </div>
+          </div>
+        )
+      }
+
+      {
+        item.chartType === 'energy-bars' && (
+          <div class="bench-streams">
+            <div class="bench-streams__col">
+              <span class="bench-streams__val">1.00x</span>
+              <div class="bench-streams__bar-wrap">
+                <div class="bench-streams__bar bench-streams__bar--muted" data-height="58%"></div>
+              </div>
+              <span class="bench-streams__lbl">M=1</span>
+            </div>
+            <div class="bench-streams__col">
+              <span class="bench-streams__val">1.12x</span>
+              <div class="bench-streams__bar-wrap">
+                <div class="bench-streams__bar bench-streams__bar--soft" data-height="68%"></div>
+              </div>
+              <span class="bench-streams__lbl">M=2</span>
+            </div>
+            <div class="bench-streams__col">
+              <span class="bench-streams__val">1.27x</span>
+              <div class="bench-streams__bar-wrap">
+                <div class="bench-streams__bar bench-streams__bar--soft" data-height="80%"></div>
+              </div>
+              <span class="bench-streams__lbl">M=3</span>
+            </div>
+            <div class="bench-streams__col">
+              <span class="bench-streams__val">1.28x</span>
+              <div class="bench-streams__bar-wrap">
+                <div class="bench-streams__bar bench-streams__bar--clay" data-height="86%"></div>
+              </div>
+              <span class="bench-streams__lbl">M=4</span>
+            </div>
+            <div class="bench-streams__col">
+              <span class="bench-streams__val bench-streams__val--peak">1.39x</span>
+              <div class="bench-streams__bar-wrap">
+                <div class="bench-streams__bar bench-streams__bar--clay" data-height="100%"></div>
+              </div>
+              <span class="bench-streams__lbl">d=256</span>
+            </div>
+          </div>
+        )
+      }
+
+      {
+        item.chartType === 'cka-bars' && (
+          <div class="bench-ortho">
+            <div class="bench-ortho__item">
+              <div class="bench-ortho__head">
+                <span>Stream Orthogonality (1 - CKA)</span>
+                <strong>94.3%</strong>
+              </div>
+              <div class="bench-ortho__track">
+                <div class="bench-ortho__fill bench-ortho__fill--sage" data-width="94.3%"></div>
+              </div>
+            </div>
+            <div class="bench-ortho__item">
+              <div class="bench-ortho__head">
+                <span>2-GPU Pose Regression (15.3 deg MAE)</span>
+                <strong>+0.325 R2 vs +0.318 BP</strong>
+              </div>
+              <div class="bench-ortho__track">
+                <div class="bench-ortho__fill bench-ortho__fill--clay" data-width="82%"></div>
+              </div>
+            </div>
+          </div>
+        )
+      }
+    </div>
+
+    <div class="benchmark-card__status">
+      <span class="benchmark-card__status-dot" aria-hidden="true"></span>
+      <span>{item.status}</span>
+    </div>
   </div>
-  <h3 class="benchmark-card__title">{item.title}</h3>
-  <p class="benchmark-card__description">{item.description}</p>
-  <div class="benchmark-card__metric">
-    <span class="benchmark-card__metric-value">{item.metricValue}</span>
-    <span class="benchmark-card__metric-unit">{item.metricUnit}</span>
-  </div>
-  <div class="benchmark-card__bar">
-    <div class:list={['benchmark-card__bar-fill', item.barClass]} data-width={item.barWidth}></div>
-  </div>
-  <div class="benchmark-card__status">
-    <span class="benchmark-card__status-dot"></span>
-    {item.status}
-  </div>
-</div>
+</article>

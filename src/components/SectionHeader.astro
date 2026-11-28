@@ -1,21 +1,23 @@
 ---
 interface Props {
+  index?: string;
   label: string;
   titleStart: string;
   titleAccent: string;
   description: string;
 }
 
-const { label, titleStart, titleAccent, description } = Astro.props;
+const { index, label, titleStart, titleAccent, description } = Astro.props;
 ---
 
-<div class="section__header animate-on-scroll">
-  <div class="section__label">
-    <span class="section__label-line"></span>
-    {label}
+<header class="section__header animate-on-scroll">
+  <div class="section__kicker">
+    {index && <span class="section__index">{index}</span>}
+    <span class="section__kicker-rule" aria-hidden="true"></span>
+    <span class="section__kicker-label">{label}</span>
   </div>
   <h2 class="section__title">
     {titleStart} <span class="serif-accent">{titleAccent}</span>
   </h2>
   <p class="section__description">{description}</p>
-</div>
+</header>

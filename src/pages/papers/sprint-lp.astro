@@ -22,7 +22,7 @@ const footerLinks = [
     <div class="paper-progress__bar" data-reading-progress></div>
   </div>
 
-  <main class="paper-page paper-page--manuscript">
+  <main class="paper-page paper-page--manuscript" id="main-content">
     <div class="container">
       <!-- Subtle Toolbar Outside the Paper Sheet -->
       <div class="manuscript-toolbar">
@@ -484,9 +484,12 @@ const footerLinks = [
   .paper-sheet {
     background: #ffffff;
     color: #111827;
-    border: 1px solid var(--brand-line);
-    border-radius: 4px;
-    box-shadow: 0 2px 20px rgba(39, 44, 39, 0.06);
+    border: 1px solid #d5d0c4;
+    border-radius: 10px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 18px 42px -24px rgba(39, 44, 39, 0.16),
+      0 2px 10px rgba(39, 44, 39, 0.04);
     padding: clamp(24px, 5vw, 68px) clamp(20px, 5.5vw, 76px);
     font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
     font-size: 1.01rem;

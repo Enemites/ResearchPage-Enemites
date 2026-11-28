@@ -1,7 +1,12 @@
 export interface StatItem {
   id: string;
+  index: string;
   value: number;
-  displayValue?: string;
+  displayValue: string;
+  countPrefix?: string;
+  countTarget?: number;
+  countDecimals?: number;
+  countSuffix?: string;
   label: string;
   sublabel: string;
 }
@@ -23,6 +28,8 @@ export interface ResearchPaper {
   metaText: string;
   highlights?: PaperHighlight[];
   href?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
   ctaLabel: string;
   disabled?: boolean;
 }
@@ -35,12 +42,20 @@ export interface BenchmarkItem {
   description: string;
   metricValue: string;
   metricUnit: string;
-  barClass: string;
-  barWidth: string;
+  chartType: 'vram-curve' | 'pipeline-bars' | 'energy-bars' | 'cka-bars';
+  span?: 'wide' | 'compact';
   status: string;
 }
 
+export interface CounterfactualItem {
+  code: string;
+  theorem: string;
+  ablation: string;
+  observed: string;
+}
+
 export interface MethodologyStep {
+  index: string;
   step: string;
   title: string;
   description: string;
@@ -49,20 +64,30 @@ export interface MethodologyStep {
 export const stats: StatItem[] = [
   {
     id: 'stat-vram',
+    index: '01',
     value: 79,
     displayValue: '-79.0%',
+    countPrefix: '-',
+    countTarget: 79.0,
+    countDecimals: 1,
+    countSuffix: '%',
     label: 'Peak Activation VRAM',
     sublabel: 'K = 6 local blocks vs. Global BP on 1 GPU',
   },
   {
     id: 'stat-speedup',
+    index: '02',
     value: 247,
     displayValue: '2.47x',
+    countTarget: 2.47,
+    countDecimals: 2,
+    countSuffix: 'x',
     label: '2-GPU Async Speedup',
     sublabel: 'Zero-bubble pipeline on Kaggle NVIDIA T4x2',
   },
   {
     id: 'stat-iterations',
+    index: '03',
     value: 5,
     displayValue: 'v1-v5',
     label: 'Falsification Cycles',
@@ -70,6 +95,7 @@ export const stats: StatItem[] = [
   },
   {
     id: 'stat-papers',
+    index: '04',
     value: 1,
     displayValue: '01',
     label: 'Published Preprint',
@@ -95,6 +121,8 @@ export const researchPapers: ResearchPaper[] = [
       { label: 'Orthogonality', value: 'CKA = 0.057' },
     ],
     href: '/papers/sprint-lp/',
+    secondaryHref: '/papers/sprint-lp/#sec2',
+    secondaryLabel: 'Inspect Lean 4 Theorems',
     ctaLabel: 'Read technical preprint',
   },
 ];
@@ -103,80 +131,111 @@ export const benchmarks: BenchmarkItem[] = [
   {
     id: 'benchmark-vram',
     number: '01',
-    label: 'Memory Law (Theorem 2A)',
+    label: 'Memory Law · Theorem 2A',
     title: 'Single-GPU Activation VRAM Cut',
     description:
       'Partitioning an identical 12-layer network from K = 1 (Global BP) to K = 6 eager local blocks cuts peak activation memory from 758.1 MB to 159.2 MB while running 11.5% faster via L2 cache locality.',
     metricValue: '-79.0%',
     metricUnit: '758.1 -> 159.2 MB',
-    barClass: 'benchmark-card__bar-fill--clay',
-    barWidth: '79%',
+    chartType: 'vram-curve',
+    span: 'wide',
     status: 'Verified on NVIDIA T4 (CF-2 rebound 3.45x confirmed)',
   },
   {
     id: 'benchmark-pipeline',
     number: '02',
-    label: 'Multi-GPU Scaling (Theorem 3)',
+    label: 'Multi-GPU Scaling · Theorem 3',
     title: 'Zero-Bubble Async T4x2 Speedup',
     description:
       'Eliminating cross-stage backward locks via local plasticity and FP16 ping-pong buffers cuts 2-GPU step latency from 41.82 ms (synchronous Global BP) down to 16.96 ms.',
     metricValue: '2.47x',
     metricUnit: '16.96 vs. 41.82 ms/step',
-    barClass: 'benchmark-card__bar-fill--ink',
-    barWidth: '88%',
+    chartType: 'pipeline-bars',
+    span: 'compact',
     status: 'Verified on Kaggle T4x2 (CF-3 bubble counterfactual)',
   },
   {
     id: 'benchmark-energy',
     number: '03',
-    label: 'Roofline Efficiency (Theorem 2B)',
+    label: 'Roofline Efficiency · Theorem 2B',
     title: 'Iso-Width Energy & Latency Gain',
     description:
       'Packing parallel streams into contiguous cuBLAS batched GEMMs with whole-step CUDA Graphs delivers 0.73-0.79x latency and up to 1.39x samples/Joule measured via NVML hardware counters.',
     metricValue: '1.39x',
     metricUnit: 'samples/Joule at d = 256',
-    barClass: 'benchmark-card__bar-fill--clay',
-    barWidth: '73%',
+    chartType: 'energy-bars',
+    span: 'compact',
     status: 'Verified via NVML hardware energy counters',
   },
   {
     id: 'benchmark-orthogonality',
     number: '04',
-    label: 'Representation Quality',
+    label: 'Representation Quality · AffCIFAR-10 v2',
     title: 'Stream Orthogonality & Pose R2',
     description:
       'On parameter-matched AffCIFAR-10 v2 (1.26M vs. 1.31M params), live 2-GPU async training incurs zero accuracy loss (77.58% vs. 77.19% 1-GPU) and surpasses Global BP on pose regression (+0.325 vs. +0.318 R2).',
     metricValue: '0.057',
     metricUnit: 'CKA (94.3% orthogonal)',
-    barClass: 'benchmark-card__bar-fill--sage',
-    barWidth: '94%',
+    chartType: 'cka-bars',
+    span: 'wide',
     status: 'Verified on AffCIFAR-10 v2 (30 epochs, 2-GPU async)',
+  },
+];
+
+export const counterfactuals: CounterfactualItem[] = [
+  {
+    code: 'CF-1',
+    theorem: 'Theorem 1 · Isolation',
+    ablation: 'Remove .detach() on CG-LatFiLM',
+    observed: '0.00000000 -> 2.02e-9 leakage',
+  },
+  {
+    code: 'CF-2',
+    theorem: 'Theorem 2A · O(L/K) Law',
+    ablation: 'Remove boundary .detach() (K=4)',
+    observed: '219.6 -> 758.1 MB (3.45x rebound)',
+  },
+  {
+    code: 'CF-3',
+    theorem: 'Theorem 3 · Zero-Bubble',
+    ablation: 'Re-introduce backward pipeline lock',
+    observed: '16.96 -> 41.82 ms/step (2.47x loss)',
+  },
+  {
+    code: 'CF-4',
+    theorem: 'Anti-Myopia · Deep-MAN++',
+    ablation: 'Disable EMA shadow readout',
+    observed: '+0.325 -> +0.308 Pose R2 drop',
   },
 ];
 
 export const methodologySteps: MethodologyStep[] = [
   {
-    step: '01 / Formal',
+    index: '01',
+    step: 'Formal Proof',
     title: 'First-Principles Proof in Lean 4',
     description:
       'Before writing training loops, we formalize isolation, memory bounds, roofline laws, and pipeline utilization in pure Lean 4 with zero sorry and cross-check every bound symbolically.',
   },
   {
-    step: '02 / Silicon',
+    index: '02',
+    step: 'Silicon Kernel',
     title: 'Hardware-Native Kernel Design',
     description:
-      'We align biological and algorithmic primitives directly to GPU memory hierarchies—replacing fragmented kernels with batched Tensor Core GEMMs, static FP16, and whole-step CUDA Graphs.',
+      'We align biological and algorithmic primitives directly to GPU memory hierarchies, replacing fragmented kernels with batched Tensor Core GEMMs, static FP16, and whole-step CUDA Graphs.',
   },
   {
-    step: '03 / Falsification',
+    index: '03',
+    step: 'Falsification',
     title: 'Counterfactual Kill Criteria',
     description:
       'Every claim is stress-tested by deliberately breaking its governing mechanism on live hardware (CF-1 through CF-4). Components that fail strict memory, speed, or learning gates are rejected.',
   },
   {
-    step: '04 / Applied',
+    index: '04',
+    step: 'Deployment',
     title: 'Translation into Realms',
     description:
-      'Verified architectures feed directly into Realms—Enemites’ AI world model and adaptive simulation platform—so product capability is grounded in reproducible scientific evidence.',
+      "Verified architectures feed directly into Realms, Enemites' AI world model and adaptive simulation platform, so product capability is grounded in reproducible scientific evidence.",
   },
 ];
