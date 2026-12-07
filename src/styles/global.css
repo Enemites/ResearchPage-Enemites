@@ -541,10 +541,12 @@ p {
   align-items: center;
 }
 
-.hero-mark__svg {
+.hero-mark__img {
   width: 100%;
-  max-width: 350px;
+  max-width: 340px;
   height: auto;
+  display: block;
+  mix-blend-mode: multiply;
 }
 
 /* ==========================================================================
@@ -670,7 +672,7 @@ p {
 }
 
 /* ==========================================================================
-   Empirical Results (Booktabs Table + Tufte Figure)
+   Empirical Results (Booktabs Table + Tufte Figure Pair)
    ========================================================================== */
 
 .results-table-wrap {
@@ -772,7 +774,14 @@ p {
   margin-right: 6px;
 }
 
-/* Tufte Figure */
+/* 2-Figure Scientific Visualization Pair */
+.figures-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 44px);
+  align-items: start;
+}
+
 .tufte-figure {
   margin: 0;
 }
@@ -780,14 +789,12 @@ p {
 .tufte-figure__svg {
   width: 100%;
   height: auto;
-  max-width: 680px;
 }
 
 .tufte-figure__caption {
-  margin-top: 12px;
-  max-width: 68ch;
-  font-size: 0.84rem;
-  line-height: 1.64;
+  margin-top: 10px;
+  font-size: 0.82rem;
+  line-height: 1.62;
   color: var(--brand-muted);
 }
 
@@ -1856,8 +1863,8 @@ p {
   .hero__mark {
     justify-content: flex-start;
   }
-  .hero-mark__svg {
-    max-width: 280px;
+  .hero-mark__img {
+    max-width: 260px;
   }
   .ed-grid {
     grid-template-columns: 1fr;
@@ -1897,6 +1904,10 @@ p {
   }
   .nav__logo-icon {
     height: 18px;
+  }
+  .figures-pair {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
   }
   .principles-grid {
     grid-template-columns: 1fr;
