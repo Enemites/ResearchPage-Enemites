@@ -1,44 +1,38 @@
 ---
-import BenchmarkCard from '../components/BenchmarkCard.astro';
-import MethodologyStep from '../components/MethodologyStep.astro';
-import PaperCard from '../components/PaperCard.astro';
-import SectionHeader from '../components/SectionHeader.astro';
-import StatCard from '../components/StatCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { benchmarks, counterfactuals, methodologySteps, researchPapers, stats } from '../content/home';
+import { empiricalResults, methodologyPrinciples, researchPapers } from '../content/home';
 ---
 
 <BaseLayout
   title="Enemites Research"
-  description="Foundational AI systems, GPU-native local plasticity, and world-model research from Enemites: formally proved in Lean 4, empirically verified on silicon, and built to power Realms."
+  description="Foundational AI systems research from Enemites: GPU-native local plasticity, hard-isolated parallel streams, and world models formally proved in Lean 4 and verified on silicon."
   keywords="Enemites, Enemites Research, Realms, SPRINT-LP, local plasticity, world models, Lean 4, GPU kernels, AI research"
-  ogTitle="Enemites Research: Ground Truth for Next-Generation AI Systems"
-  ogDescription="Falsification-first research on GPU-native local plasticity, world models, and adaptive simulation powering Realms."
+  ogTitle="Enemites Research"
+  ogDescription="Foundational AI systems proved in Lean 4 and verified on live silicon before entering Realms."
   ogUrl="https://research.enemites.com"
 >
   <main class="home-page" id="main-content">
     <section class="hero" id="hero">
-      <div class="hero__atmosphere" aria-hidden="true"></div>
       <div class="container">
         <div class="hero__grid">
           <div class="hero__copy">
-            <p class="hero__eyebrow">Enemites Research Lab</p>
+            <p class="hero__eyebrow">Enemites Research</p>
             <h1 class="hero__title">
-              Foundational research built for <span class="serif-accent">ground truth.</span>
+              Foundational AI systems proved in math and verified on silicon.
             </h1>
             <p class="hero__subtitle">
-              GPU-native local plasticity, parallel streams, and world models proved in Lean 4 and falsified on live silicon before entering Realms.
+              We study GPU-native local plasticity, hard-isolated parallel streams, and world-model dynamics—formalized in Lean 4 and falsified on live NVIDIA hardware before entering Realms.
             </p>
             <div class="hero__actions">
-              <a href="/papers/sprint-lp/" class="btn btn--primary btn--pill group" id="hero-cta-papers">
+              <a href="/papers/sprint-lp/" class="btn-solid" id="hero-cta-papers">
                 <span>Read SPRINT-LP Preprint</span>
-                <span class="btn__circle" aria-hidden="true">&rarr;</span>
+                <span aria-hidden="true">&rarr;</span>
               </a>
               <a
                 href="https://enemites.com/realms"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="hero__text-link"
+                class="text-link"
                 id="hero-cta-realms"
               >
                 <span>Explore Realms</span>
@@ -47,219 +41,82 @@ import { benchmarks, counterfactuals, methodologySteps, researchPapers, stats } 
             </div>
           </div>
 
-          <div class="hero__art">
-            <figure class="hero-artwork" aria-label="Abstract mathematical manifold and bifurcating trajectories symbol representing Enemites research">
-              <svg
-                viewBox="0 0 560 380"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                class="hero-artwork__svg"
-                role="img"
-                aria-labelledby="hero-artwork-title"
-              >
-                <title id="hero-artwork-title">
-                  Symbolic mathematical phase-space manifold representing formal proofs, parallel trajectories, and world-model dynamics
-                </title>
-                <defs>
-                  <radialGradient id="heroOriginGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#A64B31" stop-opacity="0.14" />
-                    <stop offset="52%" stop-color="#3B7A57" stop-opacity="0.045" />
-                    <stop offset="100%" stop-color="#F5F2EB" stop-opacity="0" />
-                  </radialGradient>
-                  <radialGradient id="fieldFadeGrad" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="white" stop-opacity="1" />
-                    <stop offset="68%" stop-color="white" stop-opacity="0.9" />
-                    <stop offset="100%" stop-color="white" stop-opacity="0" />
-                  </radialGradient>
-                  <mask id="fieldFadeMask">
-                    <rect x="0" y="0" width="560" height="380" fill="url(#fieldFadeGrad)" />
-                  </mask>
-                  <linearGradient id="claySweep" x1="56" y1="190" x2="508" y2="92" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#272C27" stop-opacity="0" />
-                    <stop offset="14%" stop-color="#272C27" stop-opacity="0.58" />
-                    <stop offset="48%" stop-color="#A64B31" stop-opacity="0.96" />
-                    <stop offset="100%" stop-color="#A64B31" stop-opacity="0.55" />
-                  </linearGradient>
-                  <linearGradient id="sageSweep" x1="56" y1="190" x2="508" y2="288" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#272C27" stop-opacity="0" />
-                    <stop offset="14%" stop-color="#272C27" stop-opacity="0.48" />
-                    <stop offset="48%" stop-color="#3B7A57" stop-opacity="0.92" />
-                    <stop offset="100%" stop-color="#3B7A57" stop-opacity="0.52" />
-                  </linearGradient>
-                  <marker id="arrowClay" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                    <path d="M 1 2 L 8 5 L 1 8" fill="none" stroke="#A64B31" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                  </marker>
-                  <marker id="arrowSage" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                    <path d="M 1 2 L 8 5 L 1 8" fill="none" stroke="#3B7A57" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                  </marker>
-                </defs>
-
-                <!-- Ambient focal field -->
-                <circle cx="280" cy="190" r="180" fill="url(#heroOriginGlow)" />
-
-                <!-- Softly fading field lines & reference geometry (zero box boundary) -->
-                <g mask="url(#fieldFadeMask)">
-                  <g stroke="#272C27" stroke-opacity="0.12" stroke-width="0.9">
-                    <line x1="20" y1="190" x2="540" y2="190" />
-                    <line x1="280" y1="16" x2="280" y2="364" />
-                    <line x1="110" y1="20" x2="450" y2="360" stroke-dasharray="2 6" />
-                    <line x1="110" y1="360" x2="450" y2="20" stroke-dasharray="2 6" />
-                  </g>
-
-                  <g fill="none" stroke="#272C27" stroke-width="0.95">
-                    <path stroke-opacity="0.08" d="M 28 340 C 136 314, 202 226, 280 190 C 358 154, 424 66, 532 40" />
-                    <path stroke-opacity="0.11" d="M 28 308 C 140 286, 206 218, 280 190 C 354 162, 420 94, 532 72" />
-                    <path stroke-opacity="0.14" d="M 28 276 C 144 258, 210 210, 280 190 C 350 170, 416 122, 532 104" />
-                    <path stroke-opacity="0.17" d="M 28 244 C 148 230, 214 202, 280 190 C 346 178, 412 150, 532 136" />
-                    <path stroke-opacity="0.20" d="M 28 210 C 152 204, 218 196, 280 190 C 342 184, 408 176, 532 170" />
-                    <path stroke-opacity="0.20" d="M 28 170 C 152 176, 218 184, 280 190 C 342 196, 408 204, 532 210" />
-                    <path stroke-opacity="0.17" d="M 28 136 C 148 150, 214 178, 280 190 C 346 202, 412 230, 532 244" />
-                    <path stroke-opacity="0.14" d="M 28 104 C 144 122, 210 170, 280 190 C 350 210, 416 258, 532 276" />
-                    <path stroke-opacity="0.11" d="M 28 72 C 140 94, 206 162, 280 190 C 354 218, 420 286, 532 308" />
-                    <path stroke-opacity="0.08" d="M 28 40 C 136 66, 202 154, 280 190 C 358 226, 424 314, 532 340" />
-                  </g>
-                </g>
-
-                <!-- Polar invariant rings -->
-                <g fill="none">
-                  <circle cx="280" cy="190" r="158" stroke="#272C27" stroke-opacity="0.09" stroke-width="1" stroke-dasharray="3 6" />
-                  <circle cx="280" cy="190" r="110" stroke="#272C27" stroke-opacity="0.15" stroke-width="1" />
-                  <circle cx="280" cy="190" r="62" stroke="#A64B31" stroke-opacity="0.26" stroke-width="1" stroke-dasharray="2 4" />
-                  <circle cx="280" cy="190" r="22" fill="#F5F2EB" fill-opacity="0.92" stroke="#272C27" stroke-opacity="0.22" stroke-width="1" />
-                </g>
-
-                <!-- Axis graduation ticks -->
-                <g stroke="#272C27" stroke-opacity="0.24" stroke-width="1">
-                  <line x1="122" y1="186" x2="122" y2="194" />
-                  <line x1="170" y1="186" x2="170" y2="194" />
-                  <line x1="390" y1="186" x2="390" y2="194" />
-                  <line x1="438" y1="186" x2="438" y2="194" />
-                  <line x1="276" y1="80" x2="284" y2="80" />
-                  <line x1="276" y1="128" x2="284" y2="128" />
-                  <line x1="276" y1="252" x2="284" y2="252" />
-                  <line x1="276" y1="300" x2="284" y2="300" />
-                </g>
-
-                <!-- Coupled dynamical wave envelope -->
-                <path
-                  d="M 122 190 Q 161.5 124, 201 190 T 280 190 T 359 190 T 438 190"
-                  fill="none"
-                  stroke="#A64B31"
-                  stroke-opacity="0.22"
-                  stroke-width="1.1"
-                />
-
-                <!-- Primary orthogonal trajectories with vector arrowheads -->
-                <path
-                  d="M 56 190 C 148 190, 212 190, 280 190 C 348 190, 404 114, 504 94"
-                  fill="none"
-                  stroke="url(#claySweep)"
-                  stroke-width="2"
-                  marker-end="url(#arrowClay)"
-                />
-                <path
-                  d="M 56 190 C 148 190, 212 190, 280 190 C 348 190, 404 266, 504 286"
-                  fill="none"
-                  stroke="url(#sageSweep)"
-                  stroke-width="2"
-                  marker-end="url(#arrowSage)"
-                />
-
-                <!-- Subtle ambient pulse travel along trajectories -->
-                <path
-                  class="svg-pulse"
-                  d="M 56 190 C 148 190, 212 190, 280 190 C 348 190, 404 114, 504 94"
-                  fill="none"
-                  stroke="#A64B31"
-                  stroke-width="2.1"
-                  stroke-linecap="round"
-                  stroke-dasharray="7 36"
-                />
-                <path
-                  class="svg-pulse svg-pulse--branch-delay"
-                  d="M 56 190 C 148 190, 212 190, 280 190 C 348 190, 404 266, 504 286"
-                  fill="none"
-                  stroke="#3B7A57"
-                  stroke-width="2.1"
-                  stroke-linecap="round"
-                  stroke-dasharray="7 36"
-                />
-
-                <!-- Geometric invariant anchors -->
-                <g>
-                  <circle cx="280" cy="190" r="5" fill="#A64B31" />
-                  <circle cx="390" cy="142" r="3.6" fill="#F5F2EB" stroke="#A64B31" stroke-width="1.6" />
-                  <circle cx="390" cy="238" r="3.6" fill="#F5F2EB" stroke="#3B7A57" stroke-width="1.6" />
-                  <circle cx="170" cy="190" r="3" fill="#272C27" />
-                  <line x1="390" y1="146" x2="390" y2="234" stroke="#272C27" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="2 4" />
-                </g>
-              </svg>
-            </figure>
+          <div class="hero__mark" aria-hidden="true">
+            <svg viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-mark__svg">
+              <!-- Quiet sculptural line-field mark (static, frameless, non-decorative) -->
+              <g stroke="#1F2420" stroke-linecap="round">
+                <circle cx="176" cy="140" r="108" stroke-opacity="0.09" stroke-width="1" />
+                <circle cx="176" cy="140" r="68" stroke-opacity="0.14" stroke-width="1" />
+                <circle cx="176" cy="140" r="30" stroke-opacity="0.18" stroke-width="1" />
+              </g>
+              <g fill="none" stroke="#1F2420" stroke-width="0.9" stroke-linecap="round">
+                <path stroke-opacity="0.1" d="M 38 228 C 102 208, 134 158, 176 140 C 218 122, 250 72, 314 52" />
+                <path stroke-opacity="0.14" d="M 38 196 C 106 184, 138 152, 176 140 C 214 128, 246 96, 314 84" />
+                <path stroke-opacity="0.18" d="M 38 164 C 110 158, 142 146, 176 140 C 210 134, 242 122, 314 116" />
+                <path stroke-opacity="0.18" d="M 38 116 C 110 122, 142 134, 176 140 C 210 146, 242 158, 314 164" />
+                <path stroke-opacity="0.14" d="M 38 84 C 106 96, 138 128, 176 140 C 214 152, 246 184, 314 196" />
+                <path stroke-opacity="0.1" d="M 38 52 C 102 72, 134 122, 176 140 C 218 158, 250 208, 314 228" />
+              </g>
+              <!-- Bifurcating primary streams -->
+              <path
+                d="M 42 140 C 108 140, 140 140, 176 140 C 218 140, 252 94, 318 82"
+                stroke="#9E442A"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+              <path
+                d="M 42 140 C 108 140, 140 140, 176 140 C 218 140, 252 186, 318 198"
+                stroke="#1F2420"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+              <circle cx="176" cy="140" r="4.2" fill="#9E442A" />
+              <circle cx="256" cy="108" r="2.8" fill="#F5F2EB" stroke="#9E442A" stroke-width="1.4" />
+              <circle cx="256" cy="172" r="2.8" fill="#F5F2EB" stroke="#1F2420" stroke-width="1.4" />
+            </svg>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="stats" id="stats" aria-label="Key Empirical Results">
+    <section class="ed-section" id="publications">
       <div class="container">
-        <div class="stats__grid">
-          {stats.map((item, idx) => <StatCard item={item} stagger={idx} />)}
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="publications">
-      <div class="container">
-        <SectionHeader
-          index="01"
-          label="Published Research"
-          titleStart="Latest Technical"
-          titleAccent="Publication"
-          description="Our active research output, formally verified in Lean 4, counterfactual-tested, and documented with reproducible silicon telemetry."
-        />
-
-        <div class="papers__list">
-          {researchPapers.map((paper) => <PaperCard paper={paper} featured={true} />)}
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--panel" id="benchmarks">
-      <div class="container">
-        <SectionHeader
-          index="02"
-          label="Empirical Telemetry"
-          titleStart="Hardware-Verified"
-          titleAccent="Benchmarks"
-          description="Measured directly on Kaggle NVIDIA T4 and T4×2 silicon with NVML energy counters and strict counterfactual ablations."
-        />
-
-        <div class="benchmarks__grid">
-          {benchmarks.map((item, idx) => <BenchmarkCard item={item} stagger={idx} />)}
-        </div>
-
-        <div class="cf-ledger animate-on-scroll" aria-label="Counterfactual Falsification Matrix">
-          <div class="cf-ledger__header">
-            <span class="cf-ledger__title">Counterfactual Kill-Criteria Ledger</span>
-            <span class="cf-ledger__note">Live T4&times;2 falsification runs (CF-1 through CF-4) &middot; 4 / 4 confirmed</span>
+        <div class="ed-grid">
+          <div class="ed-grid__aside">
+            <h2 class="ed-section__heading">Publications</h2>
+            <p class="ed-section__note">Technical preprints, formal proofs, and reproducible hardware evaluations.</p>
           </div>
-          <div class="cf-ledger__grid">
+
+          <div class="ed-grid__main">
             {
-              counterfactuals.map((cf) => (
-                <div class="cf-ledger__item">
-                  <div class="cf-ledger__top">
-                    <span class="cf-ledger__code">{cf.code}</span>
-                    <span class="cf-ledger__thm">{cf.theorem}</span>
+              researchPapers.map((paper) => (
+                <article class="pub-item" id={paper.id}>
+                  <div class="pub-item__meta">
+                    <time>{paper.date}</time>
+                    <span aria-hidden="true">&middot;</span>
+                    <span>{paper.category}</span>
+                    <span aria-hidden="true">&middot;</span>
+                    <span class="pub-item__code">{paper.docId}</span>
                   </div>
-                  <div class="cf-ledger__field">
-                    <span class="cf-ledger__field-label">Intervention</span>
-                    <p class="cf-ledger__ablation">{cf.ablation}</p>
+                  <h3 class="pub-item__title">
+                    <a href={paper.href}>{paper.title}</a>
+                  </h3>
+                  <p class="pub-item__summary">{paper.summary}</p>
+                  <p class="pub-item__authors">
+                    <strong>{paper.authors}</strong> &mdash; {paper.verification}
+                  </p>
+                  <div class="pub-item__actions">
+                    <a href={paper.href} class="text-link text-link--primary" id={`link-${paper.id}`}>
+                      Read manuscript <span aria-hidden="true">&rarr;</span>
+                    </a>
+                    <a href={paper.theoremsHref} class="text-link">
+                      Lean 4 theorems <span aria-hidden="true">&nearr;</span>
+                    </a>
+                    <a href={paper.citeHref} class="text-link">
+                      Cite (BibTeX) <span aria-hidden="true">&nearr;</span>
+                    </a>
                   </div>
-                  <div class="cf-ledger__field">
-                    <span class="cf-ledger__field-label">Observed Delta</span>
-                    <p class="cf-ledger__observed">{cf.observed}</p>
-                  </div>
-                </div>
+                </article>
               ))
             }
           </div>
@@ -267,55 +124,189 @@ import { benchmarks, counterfactuals, methodologySteps, researchPapers, stats } 
       </div>
     </section>
 
-    <section class="section" id="methodology">
+    <section class="ed-section ed-section--tinted" id="results">
       <div class="container">
-        <SectionHeader
-          index="03"
-          label="Research Methodology"
-          titleStart="Falsification Before"
-          titleAccent="Scale"
-          description="Every hypothesis at Enemites must survive formal mathematical bounds and hardware kill criteria before it earns a place in Realms."
-        />
+        <div class="ed-grid">
+          <div class="ed-grid__aside">
+            <h2 class="ed-section__heading">Empirical Results</h2>
+            <p class="ed-section__note">
+              Measured directly on Kaggle NVIDIA T4 &amp; T4&times;2 (Turing <code>sm_75</code>) with NVML hardware energy counters across five falsification iterations (v1&ndash;v5).
+            </p>
+          </div>
 
-        <div class="methodology__grid">
-          {methodologySteps.map((step, idx) => <MethodologyStep step={step} stagger={idx} />)}
+          <div class="ed-grid__main">
+            <div class="results-table-wrap">
+              <table class="results-table">
+                <colgroup>
+                  <col style="width: 28%;" />
+                  <col style="width: 26%;" />
+                  <col style="width: 15%;" />
+                  <col style="width: 31%;" />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th scope="col">Verified Law</th>
+                    <th scope="col">Baseline &rarr; SPRINT-LP</th>
+                    <th scope="col">Outcome</th>
+                    <th scope="col">Counterfactual</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {
+                    empiricalResults.map((row) => (
+                      <tr id={row.id}>
+                        <td>
+                          <span class="results-table__law">{row.law}</span>
+                          <span class="results-table__thm">{row.theorem}</span>
+                        </td>
+                        <td class="results-table__compare">
+                          <span class="results-table__base">{row.baseline}</span>
+                          <span class="results-table__ours">&rarr; {row.sprintLp}</span>
+                        </td>
+                        <td class="results-table__delta">{row.delta}</td>
+                        <td class="results-table__cf">
+                          <span class="results-table__cf-code">{row.counterfactualCode}</span>
+                          <span>{row.counterfactualNote}</span>
+                        </td>
+                      </tr>
+                    ))
+                  }
+                </tbody>
+              </table>
+            </div>
+
+            <figure class="tufte-figure">
+              <svg
+                viewBox="0 0 680 212"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                class="tufte-figure__svg"
+                role="img"
+                aria-labelledby="vram-plot-title"
+              >
+                <title id="vram-plot-title">
+                  Peak activation VRAM on single NVIDIA T4 versus local block count K from 1 to 6, showing 79.0% reduction and CF-2 rebound
+                </title>
+                <!-- Horizontal reference lines -->
+                <g stroke="#D5D0C4" stroke-width="0.85">
+                  <line x1="46" y1="30" x2="660" y2="30" stroke-dasharray="2 4" />
+                  <line x1="46" y1="95" x2="660" y2="95" stroke-dasharray="2 4" />
+                  <line x1="46" y1="160" x2="660" y2="160" stroke="#1F2420" stroke-opacity="0.35" />
+                </g>
+
+                <!-- Y-axis scale ticks -->
+                <g fill="#595E56" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="end">
+                  <text x="38" y="34">800</text>
+                  <text x="38" y="99">400</text>
+                  <text x="38" y="164">0 MB</text>
+                </g>
+
+                <!-- Data polyline: K=1 (758.1), K=2 (389.4), K=3 (274.8), K=4 (219.6), K=6 (159.2) -->
+                <polyline
+                  points="92,36.8 226,96.7 360,115.3 494,124.3 628,134.1"
+                  fill="none"
+                  stroke="#9E442A"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+                <!-- CF-2 boundary-detach counterfactual rebound vertical dashed stem at K=4 -->
+                <line x1="494" y1="120" x2="494" y2="36.8" stroke="#9E442A" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3 3" />
+                <circle cx="494" cy="36.8" r="3.4" fill="#F5F2EB" stroke="#9E442A" stroke-width="1.6" />
+                <text x="494" y="23" fill="#9E442A" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">
+                  CF-2 (no .detach): 758.1 MB (3.45&times;)
+                </text>
+
+                <!-- Data vertices -->
+                <circle cx="92" cy="36.8" r="3.5" fill="#1F2420" />
+                <circle cx="226" cy="96.7" r="3" fill="#9E442A" />
+                <circle cx="360" cy="115.3" r="3" fill="#9E442A" />
+                <circle cx="494" cy="124.3" r="3" fill="#9E442A" />
+                <circle cx="628" cy="134.1" r="4" fill="#9E442A" />
+
+                <!-- Direct data annotations (Tufte style) -->
+                <g font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">
+                  <text x="92" y="24" fill="#1F2420" font-weight="500">758.1 MB</text>
+                  <text x="226" y="86" fill="#595E56">389.4</text>
+                  <text x="360" y="104" fill="#595E56">274.8</text>
+                  <text x="494" y="142" fill="#595E56">219.6</text>
+                  <text x="628" y="122" fill="#9E442A" font-weight="500">159.2 MB</text>
+                </g>
+
+                <!-- X-axis labels -->
+                <g fill="#595E56" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">
+                  <text x="92" y="182">K = 1 (Global BP)</text>
+                  <text x="226" y="182">K = 2</text>
+                  <text x="360" y="182">K = 3</text>
+                  <text x="494" y="182">K = 4</text>
+                  <text x="628" y="182" fill="#1F2420" font-weight="500">K = 6</text>
+                </g>
+              </svg>
+              <figcaption class="tufte-figure__caption">
+                <strong>Figure 1.</strong> Single-GPU activation VRAM scaling across local block counts (<em>L</em> = 12, <em>M</em> = 3, <em>d</em> = 128, identical parameters). Partitioning to <em>K</em> = 6 lowers peak memory by 79.0% while running 11.5% faster via L2 cache locality; removing the boundary <code>.detach()</code> at <em>K</em> = 4 triggers an immediate 3.45&times; rebound to Global BP baseline.
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="realms-band" id="realms">
-      <div class="realms-band__glow" aria-hidden="true"></div>
+    <section class="ed-section" id="methodology">
       <div class="container">
-        <div class="realms-band__inner animate-on-scroll">
-          <div class="realms-band__content">
-            <p class="realms-band__eyebrow">Applied Infrastructure</p>
-            <h2 class="realms-band__title">
-              From foundational models to <span class="serif-accent">Realms.</span>
-            </h2>
-            <p class="realms-band__description">
-              Realms is Enemites' AI world-model simulation environment, translating our research on adaptive neural
-              systems into interactive worlds where every decision produces grounded consequences.
-            </p>
+        <div class="ed-grid">
+          <div class="ed-grid__aside">
+            <h2 class="ed-section__heading">Methodology</h2>
+            <p class="ed-section__note">Falsification before scale.</p>
           </div>
-          <div class="realms-band__actions">
-            <a
-              href="https://enemites.com/realms"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn--primary btn--pill group"
-              id="realms-cta"
-            >
-              <span>Explore Realms</span>
-              <span class="btn__circle" aria-hidden="true">&nearr;</span>
-            </a>
-            <a
-              href="https://enemites.com/profile"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn--ghost-light btn--pill"
-            >
-              <span>About Enemites</span>
-            </a>
+
+          <div class="ed-grid__main">
+            <div class="principles-grid">
+              {
+                methodologyPrinciples.map((item) => (
+                  <article class="principle">
+                    <h3 class="principle__title">{item.title}</h3>
+                    <p class="principle__desc">{item.description}</p>
+                  </article>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ed-section ed-section--closing" id="realms">
+      <div class="container">
+        <div class="ed-grid">
+          <div class="ed-grid__aside">
+            <h2 class="ed-section__heading">Applied Systems</h2>
+          </div>
+
+          <div class="ed-grid__main">
+            <h3 class="closing__title">Translating verified models into Realms.</h3>
+            <p class="closing__desc">
+              Realms is Enemites&rsquo; adaptive AI world-model simulation environment—bringing our work on local plasticity and structured neural dynamics into interactive environments where every action produces grounded consequences.
+            </p>
+            <div class="closing__actions">
+              <a
+                href="https://enemites.com/realms"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link text-link--primary"
+                id="realms-cta"
+              >
+                Explore Realms <span aria-hidden="true">&nearr;</span>
+              </a>
+              <a
+                href="https://enemites.com/profile"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link"
+              >
+                About Enemites <span aria-hidden="true">&nearr;</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>

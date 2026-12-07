@@ -25,13 +25,11 @@ const methodClass = ['nav__link', activeItem === 'methodology' ? 'nav__link--act
 
     <nav class="nav__links" aria-label="Primary">
       <a href="/#publications" class={pubClass} id="nav-publications">Publications</a>
-      <a href="/#benchmarks" class="nav__link" id="nav-benchmarks">Benchmarks</a>
+      <a href="/#results" class="nav__link" id="nav-results">Results</a>
       <a href="/#methodology" class={methodClass} id="nav-methodology">Methodology</a>
-      <a href="https://enemites.com/profile" target="_blank" rel="noopener noreferrer" class="nav__link">Profile</a>
-      <a href="mailto:support@enemites.com" class="nav__link">Contact</a>
-      <a href="https://enemites.com/realms" target="_blank" rel="noopener noreferrer" class="nav__cta group" id="nav-cta">
-        <span>Try Realms</span>
-        <span class="nav__cta-icon" aria-hidden="true">&nearr;</span>
+      <a href="https://enemites.com/profile" target="_blank" rel="noopener noreferrer" class="nav__link">Enemites</a>
+      <a href="https://enemites.com/realms" target="_blank" rel="noopener noreferrer" class="nav__link nav__link--cta" id="nav-cta">
+        Realms <span aria-hidden="true">&nearr;</span>
       </a>
     </nav>
 
@@ -51,29 +49,16 @@ const methodClass = ['nav__link', activeItem === 'methodology' ? 'nav__link--act
 
   <div class="nav__mobile-menu" id="nav-mobile-menu" aria-hidden="true">
     <div class="nav__mobile-inner">
-      <a href="/#publications" class={pubClass}>
-        <span>Publications</span>
-        <span class="nav__mobile-index">01</span>
-      </a>
-      <a href="/#benchmarks" class="nav__link">
-        <span>Benchmarks</span>
-        <span class="nav__mobile-index">02</span>
-      </a>
-      <a href="/#methodology" class={methodClass}>
-        <span>Methodology</span>
-        <span class="nav__mobile-index">03</span>
-      </a>
+      <a href="/#publications" class={pubClass}>Publications</a>
+      <a href="/#results" class="nav__link">Results</a>
+      <a href="/#methodology" class={methodClass}>Methodology</a>
       <a href="https://enemites.com/profile" target="_blank" rel="noopener noreferrer" class="nav__link">
-        <span>Profile</span>
-        <span class="nav__mobile-index">&nearr;</span>
+        <span>Enemites</span>
+        <span class="nav__mobile-ext" aria-hidden="true">&nearr;</span>
       </a>
-      <a href="mailto:support@enemites.com" class="nav__link">
-        <span>Contact</span>
-        <span class="nav__mobile-index">&nearr;</span>
-      </a>
-      <a href="https://enemites.com/realms" target="_blank" rel="noopener noreferrer" class="nav__mobile-cta">
-        <span>Try Realms</span>
-        <span aria-hidden="true">&nearr;</span>
+      <a href="https://enemites.com/realms" target="_blank" rel="noopener noreferrer" class="nav__link nav__link--cta">
+        <span>Realms</span>
+        <span class="nav__mobile-ext" aria-hidden="true">&nearr;</span>
       </a>
     </div>
   </div>

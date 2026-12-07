@@ -2,83 +2,6 @@ function prefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-function revealElementsImmediately(): void {
-  document.querySelectorAll<HTMLElement>('.animate-on-scroll').forEach((element) => {
-    element.classList.add('visible');
-  });
-
-  document.querySelectorAll<HTMLElement>('[data-width]').forEach((el) => {
-    const val = Number.parseFloat(el.getAttribute('data-width') ?? '0');
-    if (Number.isFinite(val)) {
-      el.style.transform = `scaleX(${Math.max(0, Math.min(1, val / 100))})`;
-    }
-  });
-
-  document.querySelectorAll<HTMLElement>('[data-height]').forEach((el) => {
-    const val = Number.parseFloat(el.getAttribute('data-height') ?? '0');
-    if (Number.isFinite(val)) {
-      el.style.transform = `scaleY(${Math.max(0, Math.min(1, val / 100))})`;
-    }
-  });
-}
-
-function revealElement(target: HTMLElement): void {
-  if (target.classList.contains('visible')) return;
-  target.classList.add('visible');
-
-  target.querySelectorAll<HTMLElement>('[data-width]').forEach((bar) => {
-    const val = Number.parseFloat(bar.getAttribute('data-width') ?? '0');
-    if (!Number.isFinite(val)) return;
-    window.setTimeout(() => {
-      bar.style.transform = `scaleX(${Math.max(0, Math.min(1, val / 100))})`;
-    }, 160);
-  });
-
-  target.querySelectorAll<HTMLElement>('[data-height]').forEach((bar, idx) => {
-    const val = Number.parseFloat(bar.getAttribute('data-height') ?? '0');
-    if (!Number.isFinite(val)) return;
-    window.setTimeout(() => {
-      bar.style.transform = `scaleY(${Math.max(0, Math.min(1, val / 100))})`;
-    }, 140 + idx * 55);
-  });
-}
-
-function revealPassedElements(): void {
-  document.querySelectorAll<HTMLElement>('.animate-on-scroll:not(.visible)').forEach((el) => {
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.95) {
-      revealElement(el);
-    }
-  });
-}
-
-function initScrollAnimations(): void {
-  if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
-    revealElementsImmediately();
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const target = entry.target as HTMLElement;
-        revealElement(target);
-        observer.unobserve(target);
-      });
-      revealPassedElements();
-    },
-    {
-      threshold: 0.08,
-      rootMargin: '0px 0px -24px 0px',
-    }
-  );
-
-  document.querySelectorAll<HTMLElement>('.animate-on-scroll').forEach((element) => {
-    observer.observe(element);
-  });
-}
-
 function initNavScroll(): void {
   const nav = document.querySelector<HTMLElement>('.nav');
   if (!nav || nav.classList.contains('scrolled') || !('IntersectionObserver' in window)) return;
@@ -147,8 +70,8 @@ function initMobileMenu(): void {
 
 function getFixedNavScrollOffset(): number {
   const nav = document.querySelector<HTMLElement>('.nav');
-  if (!nav) return 88;
-  return nav.getBoundingClientRect().height + 18;
+  if (!nav) return 80;
+  return nav.getBoundingClientRect().height + 16;
 }
 
 function scrollToAnchorTarget(target: Element, smooth: boolean): void {
@@ -213,81 +136,10 @@ function initScrollToHashOnLoad(): void {
   });
 }
 
-function formatCounterValue(
-  value: number,
-  prefix: string,
-  decimals: number,
-  suffix: string
-): string {
-  return `${prefix}${value.toFixed(decimals)}${suffix}`;
-}
-
-function animateCounter(
-  element: HTMLElement,
-  target: number,
-  prefix: string,
-  decimals: number,
-  suffix: string,
-  duration = 1100
-): void {
-  const startTime = performance.now();
-
-  function update(currentTime: number): void {
-    const elapsed = currentTime - startTime;
-    const progress = Math.min(elapsed / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    const current = target * eased;
-
-    element.textContent = formatCounterValue(current, prefix, decimals, suffix);
-
-    if (progress < 1) {
-      requestAnimationFrame(update);
-      return;
-    }
-
-    element.textContent = formatCounterValue(target, prefix, decimals, suffix);
-  }
-
-  requestAnimationFrame(update);
-}
-
-function initCounterAnimations(): void {
-  const statsSection = document.querySelector<HTMLElement>('.stats');
-  if (!statsSection || prefersReducedMotion() || !('IntersectionObserver' in window)) return;
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-
-        entry.target.querySelectorAll<HTMLElement>('[data-count-target]').forEach((counter) => {
-          const target = Number.parseFloat(counter.getAttribute('data-count-target') ?? '');
-          if (!Number.isFinite(target)) return;
-
-          const prefix = counter.getAttribute('data-count-prefix') ?? '';
-          const decimals = Number.parseInt(counter.getAttribute('data-count-decimals') ?? '0', 10);
-          const suffix = counter.getAttribute('data-count-suffix') ?? '';
-          animateCounter(counter, target, prefix, Number.isFinite(decimals) ? decimals : 0, suffix);
-        });
-
-        observer.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.25 }
-  );
-
-  observer.observe(statsSection);
-}
-
-interface TocSection {
-  link: HTMLAnchorElement;
-  section: Element;
-}
-
 function initHomeNavSectionSync(): void {
   const navMap: Array<{ section: Element | null; link: Element | null }> = [
     { section: document.querySelector('#publications'), link: document.querySelector('#nav-publications') },
-    { section: document.querySelector('#benchmarks'), link: document.querySelector('#nav-benchmarks') },
+    { section: document.querySelector('#results'), link: document.querySelector('#nav-results') },
     { section: document.querySelector('#methodology'), link: document.querySelector('#nav-methodology') },
   ];
 
@@ -327,6 +179,11 @@ function initHomeNavSectionSync(): void {
   window.addEventListener('scroll', requestSync, { passive: true });
   window.addEventListener('resize', requestSync, { passive: true });
   updateActiveNav();
+}
+
+interface TocSection {
+  link: HTMLAnchorElement;
+  section: Element;
 }
 
 function initTocActiveState(): void {
@@ -421,13 +278,11 @@ function initPaperActions(): void {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  initScrollAnimations();
   initNavScroll();
   initHomeNavSectionSync();
   initMobileMenu();
   initSmoothScroll();
   initScrollToHashOnLoad();
-  initCounterAnimations();
   initTocActiveState();
   initPaperActions();
 });

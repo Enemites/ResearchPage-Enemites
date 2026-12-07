@@ -27,8 +27,9 @@ const orgLinks = links.filter((link) => link.external);
           <span class="footer__logo-sub">Research</span>
         </a>
         <p class="footer__tagline">
-          Formal proofs in Lean 4, counterfactual falsification on NVIDIA silicon, and world-model foundations powering Realms.
+          Foundational AI systems research—formalized in Lean 4 and verified on silicon.
         </p>
+        <p class="footer__copy">&copy; 2026 Enemites. All rights reserved.</p>
       </div>
 
       <div class="footer__columns">
@@ -39,7 +40,7 @@ const orgLinks = links.filter((link) => link.external);
               <div class="footer__links">
                 {researchLinks.map((link) => (
                   <a href={link.href} class="footer__link" id={link.id}>
-                    <span>{link.label}</span>
+                    {link.label}
                   </a>
                 ))}
               </div>
@@ -50,7 +51,7 @@ const orgLinks = links.filter((link) => link.external);
         {
           orgLinks.length > 0 && (
             <div class="footer__nav-col">
-              <p class="footer__nav-heading">Organization</p>
+              <p class="footer__nav-heading">Enemites</p>
               <div class="footer__links">
                 {orgLinks.map((link) => (
                   <a
@@ -69,11 +70,6 @@ const orgLinks = links.filter((link) => link.external);
           )
         }
       </div>
-    </div>
-
-    <div class="footer__bottom">
-      <p class="footer__copy">&copy; 2026 Enemites. All rights reserved.</p>
-      <p class="footer__colophon">Formal Verification &middot; Empirical Silicon Telemetry</p>
     </div>
   </div>
 </footer>
