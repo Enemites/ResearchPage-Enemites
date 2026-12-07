@@ -49,178 +49,168 @@ import { benchmarks, counterfactuals, methodologySteps, researchPapers, stats } 
 
           <div class="hero__art">
             <figure class="hero-artwork" aria-label="Abstract mathematical manifold and dynamical phase-space schematic representing Enemites foundational research">
-              <div class="hero-artwork__plate">
-                <div class="hero-artwork__bar" aria-hidden="true">
-                  <span class="hero-artwork__plate-id">PLATE 01 &middot; PHASE-SPACE MANIFOLD</span>
-                  <span class="hero-artwork__plate-meta">LEAN 4 &middot; T4&times;2 SILICON</span>
-                </div>
-                <svg
-                  viewBox="0 0 580 396"
+              <svg
+                viewBox="0 0 580 410"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                class="hero-artwork__svg"
+                role="img"
+                aria-labelledby="hero-artwork-title"
+              >
+                <title id="hero-artwork-title">
+                  Symbolic mathematical phase-space manifold representing formal proofs, parallel trajectories, and world-model dynamics
+                </title>
+                <defs>
+                  <radialGradient id="heroOriginGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#A64B31" stop-opacity="0.13" />
+                    <stop offset="55%" stop-color="#3B7A57" stop-opacity="0.04" />
+                    <stop offset="100%" stop-color="#F5F2EB" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="claySweep" x1="46" y1="204" x2="534" y2="100" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#272C27" stop-opacity="0.58" />
+                    <stop offset="45%" stop-color="#A64B31" stop-opacity="0.96" />
+                    <stop offset="100%" stop-color="#A64B31" stop-opacity="0.4" />
+                  </linearGradient>
+                  <linearGradient id="sageSweep" x1="46" y1="204" x2="534" y2="308" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#272C27" stop-opacity="0.48" />
+                    <stop offset="45%" stop-color="#3B7A57" stop-opacity="0.92" />
+                    <stop offset="100%" stop-color="#3B7A57" stop-opacity="0.38" />
+                  </linearGradient>
+                  <marker id="arrowClay" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M 1 2 L 8 5 L 1 8" fill="none" stroke="#A64B31" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </marker>
+                  <marker id="arrowSage" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M 1 2 L 8 5 L 1 8" fill="none" stroke="#3B7A57" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </marker>
+                </defs>
+
+                <!-- Ambient focal field -->
+                <circle cx="290" cy="204" r="184" fill="url(#heroOriginGlow)" />
+
+                <!-- Archival corner registration crosshairs -->
+                <g stroke="#272C27" stroke-opacity="0.24" stroke-width="0.9">
+                  <path d="M16 24 H28 M22 18 V30" />
+                  <path d="M552 24 H564 M558 18 V30" />
+                  <path d="M16 386 H28 M22 380 V392" />
+                  <path d="M552 386 H564 M558 380 V392" />
+                </g>
+
+                <!-- Orthogonal & diagonal reference axes -->
+                <g stroke="#272C27" stroke-opacity="0.11" stroke-width="0.9">
+                  <line x1="36" y1="204" x2="544" y2="204" />
+                  <line x1="290" y1="30" x2="290" y2="378" />
+                  <line x1="122" y1="36" x2="458" y2="372" stroke-dasharray="2 6" />
+                  <line x1="122" y1="372" x2="458" y2="36" stroke-dasharray="2 6" />
+                </g>
+
+                <!-- Polar invariant rings -->
+                <g fill="none">
+                  <circle cx="290" cy="204" r="164" stroke="#272C27" stroke-opacity="0.09" stroke-width="1" stroke-dasharray="3 6" />
+                  <circle cx="290" cy="204" r="115" stroke="#272C27" stroke-opacity="0.14" stroke-width="1" />
+                  <circle cx="290" cy="204" r="64" stroke="#A64B31" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="2 4" />
+                  <circle cx="290" cy="204" r="23" fill="#F5F2EB" fill-opacity="0.92" stroke="#272C27" stroke-opacity="0.22" stroke-width="1" />
+                </g>
+
+                <!-- Axis graduation ticks -->
+                <g stroke="#272C27" stroke-opacity="0.24" stroke-width="1">
+                  <line x1="126" y1="200" x2="126" y2="208" />
+                  <line x1="175" y1="200" x2="175" y2="208" />
+                  <line x1="405" y1="200" x2="405" y2="208" />
+                  <line x1="454" y1="200" x2="454" y2="208" />
+                  <line x1="286" y1="89" x2="294" y2="89" />
+                  <line x1="286" y1="140" x2="294" y2="140" />
+                  <line x1="286" y1="268" x2="294" y2="268" />
+                  <line x1="286" y1="319" x2="294" y2="319" />
+                </g>
+
+                <!-- Parametric hyperbolic manifold field -->
+                <g fill="none" stroke="#272C27" stroke-width="0.95">
+                  <path stroke-opacity="0.07" d="M 38 352 C 145 328, 212 240, 290 204 C 368 168, 435 80, 542 56" />
+                  <path stroke-opacity="0.10" d="M 38 320 C 148 300, 216 232, 290 204 C 364 176, 432 108, 542 88" />
+                  <path stroke-opacity="0.13" d="M 38 288 C 152 272, 220 224, 290 204 C 360 184, 428 136, 542 120" />
+                  <path stroke-opacity="0.16" d="M 38 256 C 156 244, 224 216, 290 204 C 356 192, 424 164, 542 152" />
+                  <path stroke-opacity="0.19" d="M 38 224 C 160 218, 228 210, 290 204 C 352 198, 420 190, 542 184" />
+                  <path stroke-opacity="0.19" d="M 38 184 C 160 190, 228 198, 290 204 C 352 210, 420 218, 542 224" />
+                  <path stroke-opacity="0.16" d="M 38 152 C 156 164, 224 192, 290 204 C 356 216, 424 244, 542 256" />
+                  <path stroke-opacity="0.13" d="M 38 120 C 152 136, 220 184, 290 204 C 360 224, 428 272, 542 288" />
+                  <path stroke-opacity="0.10" d="M 38 88 C 148 108, 216 176, 290 204 C 364 232, 432 300, 542 320" />
+                  <path stroke-opacity="0.07" d="M 38 56 C 145 80, 212 168, 290 204 C 368 240, 435 328, 542 352" />
+                </g>
+
+                <!-- Coupled dynamical wave envelope -->
+                <path
+                  d="M 126 204 Q 167 134, 208 204 T 290 204 T 372 204 T 454 204"
                   fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="hero-artwork__svg"
-                  role="img"
-                  aria-labelledby="hero-artwork-title"
-                >
-                  <title id="hero-artwork-title">
-                    Symbolic mathematical phase-space manifold representing formal proofs, parallel trajectories, and world-model dynamics
-                  </title>
-                  <defs>
-                    <radialGradient id="heroOriginGlow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#A64B31" stop-opacity="0.14" />
-                      <stop offset="55%" stop-color="#3B7A57" stop-opacity="0.045" />
-                      <stop offset="100%" stop-color="#FCFBF7" stop-opacity="0" />
-                    </radialGradient>
-                    <linearGradient id="claySweep" x1="46" y1="198" x2="534" y2="96" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#272C27" stop-opacity="0.6" />
-                      <stop offset="45%" stop-color="#A64B31" stop-opacity="0.96" />
-                      <stop offset="100%" stop-color="#A64B31" stop-opacity="0.45" />
-                    </linearGradient>
-                    <linearGradient id="sageSweep" x1="46" y1="198" x2="534" y2="300" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#272C27" stop-opacity="0.5" />
-                      <stop offset="45%" stop-color="#3B7A57" stop-opacity="0.92" />
-                      <stop offset="100%" stop-color="#3B7A57" stop-opacity="0.42" />
-                    </linearGradient>
-                    <marker id="arrowClay" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                      <path d="M 1 2 L 8 5 L 1 8" fill="none" stroke="#A64B31" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                    </marker>
-                    <marker id="arrowSage" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                      <path d="M 1 2 L 8 5 L 1 8" fill="none" stroke="#3B7A57" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                    </marker>
-                  </defs>
+                  stroke="#A64B31"
+                  stroke-opacity="0.22"
+                  stroke-width="1.1"
+                />
 
-                  <!-- Ambient focal field -->
-                  <circle cx="290" cy="198" r="176" fill="url(#heroOriginGlow)" />
+                <!-- Primary orthogonal trajectories with vector arrowheads -->
+                <path
+                  d="M 46 204 C 146 204, 218 204, 290 204 C 362 204, 420 124, 526 102"
+                  fill="none"
+                  stroke="url(#claySweep)"
+                  stroke-width="2"
+                  marker-end="url(#arrowClay)"
+                />
+                <path
+                  d="M 46 204 C 146 204, 218 204, 290 204 C 362 204, 420 284, 526 306"
+                  fill="none"
+                  stroke="url(#sageSweep)"
+                  stroke-width="2"
+                  marker-end="url(#arrowSage)"
+                />
 
-                  <!-- Archival corner registration crosshairs -->
-                  <g stroke="#272C27" stroke-opacity="0.22" stroke-width="0.9">
-                    <path d="M18 22 H30 M24 16 V28" />
-                    <path d="M550 22 H562 M556 16 V28" />
-                    <path d="M18 374 H30 M24 368 V380" />
-                    <path d="M550 374 H562 M556 368 V380" />
-                  </g>
+                <!-- Subtle ambient pulse travel along trajectories -->
+                <path
+                  class="svg-pulse"
+                  d="M 46 204 C 146 204, 218 204, 290 204 C 362 204, 420 124, 526 102"
+                  fill="none"
+                  stroke="#A64B31"
+                  stroke-width="2.1"
+                  stroke-linecap="round"
+                  stroke-dasharray="7 36"
+                />
+                <path
+                  class="svg-pulse svg-pulse--branch-delay"
+                  d="M 46 204 C 146 204, 218 204, 290 204 C 362 204, 420 284, 526 306"
+                  fill="none"
+                  stroke="#3B7A57"
+                  stroke-width="2.1"
+                  stroke-linecap="round"
+                  stroke-dasharray="7 36"
+                />
 
-                  <!-- Orthogonal & diagonal reference axes -->
-                  <g stroke="#272C27" stroke-opacity="0.11" stroke-width="0.9">
-                    <line x1="36" y1="198" x2="544" y2="198" />
-                    <line x1="290" y1="30" x2="290" y2="366" />
-                    <line x1="126" y1="34" x2="454" y2="362" stroke-dasharray="2 6" />
-                    <line x1="126" y1="362" x2="454" y2="34" stroke-dasharray="2 6" />
-                  </g>
+                <!-- Geometric invariant anchors -->
+                <g>
+                  <circle cx="290" cy="204" r="5" fill="#A64B31" />
+                  <circle cx="405" cy="154" r="3.6" fill="#F5F2EB" stroke="#A64B31" stroke-width="1.6" />
+                  <circle cx="405" cy="254" r="3.6" fill="#F5F2EB" stroke="#3B7A57" stroke-width="1.6" />
+                  <circle cx="175" cy="204" r="3" fill="#272C27" />
+                  <line x1="405" y1="158" x2="405" y2="250" stroke="#272C27" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="2 4" />
+                </g>
 
-                  <!-- Polar invariant rings -->
-                  <g fill="none">
-                    <circle cx="290" cy="198" r="158" stroke="#272C27" stroke-opacity="0.09" stroke-width="1" stroke-dasharray="3 6" />
-                    <circle cx="290" cy="198" r="112" stroke="#272C27" stroke-opacity="0.14" stroke-width="1" />
-                    <circle cx="290" cy="198" r="62" stroke="#A64B31" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="2 4" />
-                    <circle cx="290" cy="198" r="22" fill="#FCFBF7" fill-opacity="0.92" stroke="#272C27" stroke-opacity="0.22" stroke-width="1" />
-                  </g>
-
-                  <!-- Axis graduation ticks -->
-                  <g stroke="#272C27" stroke-opacity="0.24" stroke-width="1">
-                    <line x1="132" y1="194" x2="132" y2="202" />
-                    <line x1="178" y1="194" x2="178" y2="202" />
-                    <line x1="402" y1="194" x2="402" y2="202" />
-                    <line x1="448" y1="194" x2="448" y2="202" />
-                    <line x1="286" y1="86" x2="294" y2="86" />
-                    <line x1="286" y1="136" x2="294" y2="136" />
-                    <line x1="286" y1="260" x2="294" y2="260" />
-                    <line x1="286" y1="310" x2="294" y2="310" />
-                  </g>
-
-                  <!-- Parametric hyperbolic manifold field -->
-                  <g fill="none" stroke="#272C27" stroke-width="0.95">
-                    <path stroke-opacity="0.07" d="M 38 342 C 145 318, 212 234, 290 198 C 368 162, 435 78, 542 54" />
-                    <path stroke-opacity="0.10" d="M 38 312 C 148 292, 216 226, 290 198 C 364 170, 432 104, 542 84" />
-                    <path stroke-opacity="0.13" d="M 38 282 C 152 266, 220 218, 290 198 C 360 178, 428 130, 542 114" />
-                    <path stroke-opacity="0.16" d="M 38 250 C 156 238, 224 210, 290 198 C 356 186, 424 158, 542 146" />
-                    <path stroke-opacity="0.19" d="M 38 218 C 160 212, 228 204, 290 198 C 352 192, 420 184, 542 178" />
-                    <path stroke-opacity="0.19" d="M 38 178 C 160 184, 228 192, 290 198 C 352 204, 420 212, 542 218" />
-                    <path stroke-opacity="0.16" d="M 38 146 C 156 158, 224 186, 290 198 C 356 210, 424 238, 542 250" />
-                    <path stroke-opacity="0.13" d="M 38 114 C 152 130, 220 178, 290 198 C 360 218, 428 266, 542 282" />
-                    <path stroke-opacity="0.10" d="M 38 84 C 148 104, 216 170, 290 198 C 364 226, 432 292, 542 312" />
-                    <path stroke-opacity="0.07" d="M 38 54 C 145 78, 212 162, 290 198 C 368 234, 435 318, 542 342" />
-                  </g>
-
-                  <!-- Coupled dynamical wave envelope -->
-                  <path
-                    d="M 132 198 Q 172 130, 212 198 T 290 198 T 368 198 T 448 198"
-                    fill="none"
-                    stroke="#A64B31"
-                    stroke-opacity="0.22"
-                    stroke-width="1.1"
-                  />
-
-                  <!-- Primary orthogonal trajectories with vector arrowheads -->
-                  <path
-                    d="M 48 198 C 148 198, 218 198, 290 198 C 362 198, 420 120, 526 98"
-                    fill="none"
-                    stroke="url(#claySweep)"
-                    stroke-width="2"
-                    marker-end="url(#arrowClay)"
-                  />
-                  <path
-                    d="M 48 198 C 148 198, 218 198, 290 198 C 362 198, 420 276, 526 298"
-                    fill="none"
-                    stroke="url(#sageSweep)"
-                    stroke-width="2"
-                    marker-end="url(#arrowSage)"
-                  />
-
-                  <!-- Subtle ambient pulse travel along trajectories -->
-                  <path
-                    class="svg-pulse"
-                    d="M 48 198 C 148 198, 218 198, 290 198 C 362 198, 420 120, 526 98"
-                    fill="none"
-                    stroke="#A64B31"
-                    stroke-width="2.1"
-                    stroke-linecap="round"
-                    stroke-dasharray="7 36"
-                  />
-                  <path
-                    class="svg-pulse svg-pulse--branch-delay"
-                    d="M 48 198 C 148 198, 218 198, 290 198 C 362 198, 420 276, 526 298"
-                    fill="none"
-                    stroke="#3B7A57"
-                    stroke-width="2.1"
-                    stroke-linecap="round"
-                    stroke-dasharray="7 36"
-                  />
-
-                  <!-- Geometric invariant anchors -->
-                  <g>
-                    <circle cx="290" cy="198" r="5" fill="#A64B31" />
-                    <circle cx="402" cy="150" r="3.6" fill="#FCFBF7" stroke="#A64B31" stroke-width="1.6" />
-                    <circle cx="402" cy="246" r="3.6" fill="#FCFBF7" stroke="#3B7A57" stroke-width="1.6" />
-                    <circle cx="178" cy="198" r="3" fill="#272C27" />
-                    <line x1="402" y1="154" x2="402" y2="242" stroke="#272C27" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="2 4" />
-                  </g>
-
-                  <!-- Universally typeset mathematical & scientific notation -->
-                  <text x="42" y="34" fill="#5C6158" font-family="Source Serif 4, Georgia, serif" font-size="11.5" font-style="italic">
-                    <tspan font-style="normal" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="0.06em">THEOREM 1&#8211;3</tspan>
-                    <tspan dx="8" font-style="normal" fill="#8C9186">&middot;</tspan>
-                    <tspan dx="6">x &#8712; &#937;</tspan>
-                  </text>
-                  <text x="538" y="34" fill="#5C6158" font-family="Source Serif 4, Georgia, serif" font-size="12" text-anchor="end">
-                    &#10216;&#8711;<tspan baseline-shift="sub" font-size="8.5" font-style="italic">1</tspan>, &#8711;<tspan baseline-shift="sub" font-size="8.5" font-style="italic">2</tspan>&#10217; &#8594; 0
-                  </text>
-                  <text x="290" y="238" fill="#A64B31" font-family="Source Serif 4, Georgia, serif" font-style="italic" font-size="15.5" text-anchor="middle">
-                    &#934;<tspan baseline-shift="sub" font-size="9.5" font-style="normal">0</tspan>
-                  </text>
-                  <text x="526" y="82" fill="#A64B31" font-family="Source Serif 4, Georgia, serif" font-style="italic" font-size="12.5" text-anchor="end">
-                    M<tspan baseline-shift="sub" font-size="8.5" font-style="normal">1</tspan>
-                    <tspan dx="5" font-family="JetBrains Mono, monospace" font-style="normal" font-size="8.5" letter-spacing="0.06em">INVARIANT</tspan>
-                  </text>
-                  <text x="526" y="320" fill="#3B7A57" font-family="Source Serif 4, Georgia, serif" font-style="italic" font-size="12.5" text-anchor="end">
-                    M<tspan baseline-shift="sub" font-size="8.5" font-style="normal">2</tspan>
-                    <tspan dx="5" font-family="JetBrains Mono, monospace" font-style="normal" font-size="8.5" letter-spacing="0.06em">VARIANT</tspan>
-                  </text>
-                  <text x="290" y="378" fill="#5C6158" font-family="JetBrains Mono, monospace" font-size="8.8" text-anchor="middle" letter-spacing="0.16em">
-                    FORMAL PROOFS &middot; SILICON FALSIFICATION &middot; WORLD MODELS
-                  </text>
-                </svg>
-              </div>
+                <!-- Sparse mathematical notation -->
+                <text x="44" y="34" fill="#5C6158" font-family="Source Serif 4, Georgia, serif" font-size="12" font-style="italic">
+                  &#8704;x &#8712; &#937;
+                </text>
+                <text x="536" y="34" fill="#5C6158" font-family="Source Serif 4, Georgia, serif" font-size="12" text-anchor="end">
+                  &#10216;&#8711;<tspan baseline-shift="sub" font-size="8.5" font-style="italic">1</tspan>, &#8711;<tspan baseline-shift="sub" font-size="8.5" font-style="italic">2</tspan>&#10217; &#8594; 0
+                </text>
+                <text x="290" y="246" fill="#A64B31" font-family="Source Serif 4, Georgia, serif" font-style="italic" font-size="16" text-anchor="middle">
+                  &#934;<tspan baseline-shift="sub" font-size="9.5" font-style="normal">0</tspan>
+                </text>
+                <text x="524" y="88" fill="#A64B31" font-family="Source Serif 4, Georgia, serif" font-style="italic" font-size="13" text-anchor="end">
+                  M<tspan baseline-shift="sub" font-size="8.5" font-style="normal">1</tspan>
+                </text>
+                <text x="524" y="328" fill="#3B7A57" font-family="Source Serif 4, Georgia, serif" font-style="italic" font-size="13" text-anchor="end">
+                  M<tspan baseline-shift="sub" font-size="8.5" font-style="normal">2</tspan>
+                </text>
+                <text x="290" y="392" fill="#5C6158" font-family="JetBrains Mono, monospace" font-size="8.8" text-anchor="middle" letter-spacing="0.16em">
+                  FORMAL PROOFS &middot; SILICON FALSIFICATION &middot; WORLD MODELS
+                </text>
+              </svg>
             </figure>
           </div>
         </div>
@@ -267,14 +257,8 @@ import { benchmarks, counterfactuals, methodologySteps, researchPapers, stats } 
 
         <div class="cf-ledger animate-on-scroll" aria-label="Counterfactual Falsification Matrix">
           <div class="cf-ledger__header">
-            <div class="cf-ledger__heading-group">
-              <span class="cf-ledger__title">Counterfactual Kill-Criteria Ledger</span>
-              <span class="cf-ledger__note">Live T4&times;2 falsification runs (CF-1 through CF-4)</span>
-            </div>
-            <span class="cf-ledger__badge">
-              <span class="cf-ledger__badge-dot" aria-hidden="true"></span>
-              <span>4 / 4 Mechanisms Verified</span>
-            </span>
+            <span class="cf-ledger__title">Counterfactual Kill-Criteria Ledger</span>
+            <span class="cf-ledger__note">Live T4&times;2 falsification runs (CF-1 through CF-4) &middot; 4 / 4 confirmed</span>
           </div>
           <div class="cf-ledger__grid">
             {
@@ -316,21 +300,21 @@ import { benchmarks, counterfactuals, methodologySteps, researchPapers, stats } 
       </div>
     </section>
 
-    <section class="section section--compact" id="realms">
+    <section class="realms-band" id="realms">
+      <div class="realms-band__glow" aria-hidden="true"></div>
       <div class="container">
-        <div class="realms-banner animate-on-scroll">
-          <div class="realms-banner__glow" aria-hidden="true"></div>
-          <div class="realms-banner__content">
-            <p class="realms-banner__eyebrow">Applied Infrastructure</p>
-            <h2 class="realms-banner__title">
+        <div class="realms-band__inner animate-on-scroll">
+          <div class="realms-band__content">
+            <p class="realms-band__eyebrow">Applied Infrastructure</p>
+            <h2 class="realms-band__title">
               From foundational models to <span class="serif-accent">Realms.</span>
             </h2>
-            <p class="realms-banner__description">
+            <p class="realms-band__description">
               Realms is Enemites' AI world-model simulation environment, translating our research on adaptive neural
               systems into interactive worlds where every decision produces grounded consequences.
             </p>
           </div>
-          <div class="realms-banner__actions">
+          <div class="realms-band__actions">
             <a
               href="https://enemites.com/realms"
               target="_blank"

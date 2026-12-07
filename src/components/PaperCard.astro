@@ -15,10 +15,7 @@ const linkId = 'link-' + paper.id;
     <div class="paper-card__aside">
       <div class="paper-card__aside-top">
         <div class="paper-card__kicker-row">
-          <div class="paper-card__category">
-            <span class="paper-card__category-dot" aria-hidden="true"></span>
-            <span>{paper.category}</span>
-          </div>
+          <span class="paper-card__category">{paper.category}</span>
           {paper.docId && <span class="paper-card__doc-id">{paper.docId}</span>}
         </div>
         {paper.date && <div class="paper-card__date">{paper.date}</div>}
@@ -26,10 +23,7 @@ const linkId = 'link-' + paper.id;
 
       <div class="paper-card__provenance">
         {paper.author && <p class="paper-card__author">{paper.author}</p>}
-        <div class="paper-card__refs">
-          <span class="paper-card__refs-icon">{paper.metaIcon}</span>
-          <span>{paper.metaText}</span>
-        </div>
+        <p class="paper-card__refs">{paper.metaIcon} &middot; {paper.metaText}</p>
       </div>
 
       {
@@ -55,9 +49,9 @@ const linkId = 'link-' + paper.id;
         <p class="paper-card__abstract">{paper.abstract}</p>
       </div>
 
-      <div class="paper-card__tags" aria-label="Research topics">
-        {paper.tags.map((tag) => <span class="paper-card__tag">{tag}</span>)}
-      </div>
+      <p class="paper-card__tags" aria-label="Research topics">
+        {paper.tags.join('  ·  ')}
+      </p>
 
       <div class="paper-card__meta">
         {

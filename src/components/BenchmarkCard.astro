@@ -164,27 +164,20 @@ const spanClass = item.span === 'wide' ? 'benchmark-card--wide' : 'benchmark-car
               <div class="bench-ortho__fill bench-ortho__fill--sage" data-width="94.3%"></div>
             </div>
           </div>
-          <div class="bench-compare">
-            <div class="bench-compare__col bench-compare__col--primary">
-              <span class="bench-compare__tag">SPRINT-LP Async (2-GPU)</span>
-              <span class="bench-compare__nums">
-                <strong>+0.325 R&sup2;</strong> &middot; 15.3&deg; MAE &middot; 77.58% Acc
-              </span>
+          <dl class="bench-compare">
+            <div class="bench-compare__row bench-compare__row--primary">
+              <dt>SPRINT-LP Async (2-GPU)</dt>
+              <dd><strong>+0.325 R&sup2;</strong> &middot; 15.3&deg; MAE &middot; 77.58% Acc</dd>
             </div>
-            <div class="bench-compare__col">
-              <span class="bench-compare__tag">Global BP Baseline</span>
-              <span class="bench-compare__nums">
-                +0.318 R&sup2; &middot; 16.2&deg; MAE &middot; 1.31M params
-              </span>
+            <div class="bench-compare__row">
+              <dt>Global BP Baseline</dt>
+              <dd>+0.318 R&sup2; &middot; 16.2&deg; MAE &middot; 1.31M params</dd>
             </div>
-          </div>
+          </dl>
         </div>
       )
     }
   </div>
 
-  <div class="benchmark-card__status">
-    <span class="benchmark-card__status-dot" aria-hidden="true"></span>
-    <span>{item.status}</span>
-  </div>
+  <p class="benchmark-card__status">{item.status}</p>
 </article>
