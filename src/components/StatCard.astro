@@ -12,7 +12,7 @@ const { item, stagger = 0 } = Astro.props;
 <div class="stat-card animate-on-scroll" id={item.id} style={`--stagger: ${stagger};`}>
   <div class="stat-card__top">
     <span class="stat-card__index">{item.index}</span>
-    <span class="stat-card__pulse" aria-hidden="true"></span>
+    <span class="stat-card__category">{item.category}</span>
   </div>
   <div
     class="stat-card__number"

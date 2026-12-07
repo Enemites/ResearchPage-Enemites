@@ -3,18 +3,22 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import iconUrl from '../../icon.svg';
 
 const footerLinks = [
+  { href: '/', label: 'Research Hub' },
+  { href: '/#benchmarks', label: 'Benchmarks' },
+  { href: '/#methodology', label: 'Methodology' },
   { href: 'https://enemites.com/profile', label: 'Enemites Profile', external: true },
   { href: 'https://enemites.com/realms', label: 'Realms', external: true },
-  { href: '/', label: 'Research Hub' },
+  { href: 'mailto:support@enemites.com', label: 'Contact', external: true },
 ];
 ---
 
 <BaseLayout
   title="SPRINT-LP: GPU-Native Local Plasticity with Hard-Isolated Parallel Streams | Enemites Research"
-  description="Technical preprint by Enemites Research Team (M.D. Nafis). Formally proved in Lean 4 and empirically validated on Kaggle NVIDIA T4x2 silicon: -79% activation VRAM, 11.5% faster single-GPU, 0.79x Iso-Width latency, 1.28x energy efficiency, and 2.47x 2-GPU zero-bubble speedup."
+  description="Technical preprint by Enemites Research Team (M.D. Nafis). Formally proved in Lean 4 and empirically validated on Kaggle NVIDIA T4×2 silicon: −79% activation VRAM, 11.5% faster single-GPU, 0.79× Iso-Width latency, 1.28× energy efficiency, and 2.47× 2-GPU zero-bubble speedup."
   ogTitle="SPRINT-LP: GPU-Native Local Plasticity with Hard-Isolated Parallel Streams"
-  ogDescription="Formal Lean 4 proofs and Kaggle NVIDIA T4x2 empirical validation refuting GPU incompatibility of local plasticity and hard-isolated parallel streams."
+  ogDescription="Formal Lean 4 proofs and Kaggle NVIDIA T4×2 empirical validation refuting GPU incompatibility of local plasticity and hard-isolated parallel streams."
   ogType="article"
+  activeNav="publications"
   navScrolled={true}
   footerLinks={footerLinks}
 >

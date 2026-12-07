@@ -11,75 +11,84 @@ const linkId = 'link-' + paper.id;
 ---
 
 <article class:list={['paper-card', { 'paper-card--featured': featured }, 'animate-on-scroll']} id={paper.id}>
-  <div class="paper-card__shell">
-    <div class="paper-card__surface">
-      <div class="paper-card__aside">
-        <div class="paper-card__aside-top">
+  <div class="paper-card__surface">
+    <div class="paper-card__aside">
+      <div class="paper-card__aside-top">
+        <div class="paper-card__kicker-row">
           <div class="paper-card__category">
             <span class="paper-card__category-dot" aria-hidden="true"></span>
             <span>{paper.category}</span>
           </div>
-          {paper.date && <div class="paper-card__date">{paper.date}</div>}
+          {paper.docId && <span class="paper-card__doc-id">{paper.docId}</span>}
         </div>
-
-        <div class="paper-card__provenance">
-          {paper.author && <p class="paper-card__author">{paper.author}</p>}
-          <div class="paper-card__refs">
-            <span class="paper-card__refs-icon">{paper.metaIcon}</span>
-            <span>{paper.metaText}</span>
-          </div>
-        </div>
-
-        {
-          paper.highlights && paper.highlights.length > 0 && (
-            <dl class="paper-card__highlights">
-              {paper.highlights.map((h) => (
-                <div class="paper-card__highlight">
-                  <dt>{h.label}</dt>
-                  <dd>{h.value}</dd>
-                </div>
-              ))}
-            </dl>
-          )
-        }
+        {paper.date && <div class="paper-card__date">{paper.date}</div>}
       </div>
 
-      <div class="paper-card__body">
-        <div class="paper-card__body-header">
-          <span class="paper-card__manuscript-tag">Peer-Verified Manuscript · Lean 4 &amp; Silicon</span>
-          <h3 class="paper-card__title">
-            {paper.href && !paper.disabled ? <a href={paper.href}>{paper.title}</a> : paper.title}
-          </h3>
-          <p class="paper-card__abstract">{paper.abstract}</p>
+      <div class="paper-card__provenance">
+        {paper.author && <p class="paper-card__author">{paper.author}</p>}
+        <div class="paper-card__refs">
+          <span class="paper-card__refs-icon">{paper.metaIcon}</span>
+          <span>{paper.metaText}</span>
         </div>
+      </div>
 
-        <div class="paper-card__tags">
-          {paper.tags.map((tag) => <span class="paper-card__tag">{tag}</span>)}
-        </div>
+      {
+        paper.highlights && paper.highlights.length > 0 && (
+          <dl class="paper-card__highlights">
+            {paper.highlights.map((h) => (
+              <div class="paper-card__highlight">
+                <dt>{h.label}</dt>
+                <dd>{h.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )
+      }
+    </div>
 
-        <div class="paper-card__meta">
-          {
-            paper.disabled ? (
-              <span class="paper-card__link paper-card__link--disabled">
-                {paper.ctaLabel}
-                <span class="paper-card__link-arrow">&rarr;</span>
-              </span>
-            ) : (
-              <div class="paper-card__actions">
-                <a href={paper.href} class="btn btn--primary btn--pill group" id={linkId}>
-                  <span>{paper.ctaLabel}</span>
-                  <span class="btn__circle" aria-hidden="true">&rarr;</span>
-                </a>
+    <div class="paper-card__body">
+      <div class="paper-card__body-header">
+        <span class="paper-card__manuscript-tag">Formally Verified Manuscript · Lean 4 &amp; Silicon</span>
+        <h3 class="paper-card__title">
+          {paper.href && !paper.disabled ? <a href={paper.href}>{paper.title}</a> : paper.title}
+        </h3>
+        <p class="paper-card__abstract">{paper.abstract}</p>
+      </div>
+
+      <div class="paper-card__tags" aria-label="Research topics">
+        {paper.tags.map((tag) => <span class="paper-card__tag">{tag}</span>)}
+      </div>
+
+      <div class="paper-card__meta">
+        {
+          paper.disabled ? (
+            <span class="paper-card__link paper-card__link--disabled">
+              {paper.ctaLabel}
+              <span class="paper-card__link-arrow">&rarr;</span>
+            </span>
+          ) : (
+            <div class="paper-card__actions">
+              <a href={paper.href} class="btn btn--primary btn--pill group" id={linkId}>
+                <span>{paper.ctaLabel}</span>
+                <span class="btn__circle" aria-hidden="true">&rarr;</span>
+              </a>
+              <div class="paper-card__secondary-links">
                 {paper.secondaryHref && paper.secondaryLabel && (
                   <a href={paper.secondaryHref} class="paper-card__secondary-link">
                     <span>{paper.secondaryLabel}</span>
                     <span aria-hidden="true">&nearr;</span>
                   </a>
                 )}
+                {paper.citeHref && (
+                  <a href={paper.citeHref} class="paper-card__secondary-link">
+                    <span>Cite (BibTeX)</span>
+                    <span aria-hidden="true">&nearr;</span>
+                  </a>
+                )}
               </div>
-            )
-          }
-        </div>
+            </div>
+          )
+        }
       </div>
     </div>
   </div>

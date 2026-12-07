@@ -137,6 +137,12 @@ function initMobileMenu(): void {
       hamburger.focus();
     }
   });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768 && mobileMenu.classList.contains('open')) {
+      closeMenu();
+    }
+  });
 }
 
 function getFixedNavScrollOffset(): number {
@@ -168,17 +174,23 @@ function highlightReferenceTableRow(target: Element | null): void {
 }
 
 function initSmoothScroll(): void {
-  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"], a[href^="/#"]').forEach((anchor) => {
     anchor.addEventListener('click', (event) => {
       const href = anchor.getAttribute('href');
-      if (!href || href === '#') return;
+      if (!href || href === '#' || href === '/#') return;
 
-      const target = document.querySelector(href);
+      if (href.startsWith('/#') && window.location.pathname !== '/' && window.location.pathname !== '/index.html') {
+        return;
+      }
+
+      const hash = href.startsWith('/#') ? href.slice(1) : href;
+      const target = document.querySelector(hash);
       if (!target) return;
 
       event.preventDefault();
       scrollToAnchorTarget(target, true);
       highlightReferenceTableRow(target);
+      history.replaceState(null, '', hash);
 
       const mobileToc = anchor.closest<HTMLDetailsElement>('.paper-toc-mobile');
       if (mobileToc) {
@@ -280,30 +292,41 @@ function initHomeNavSectionSync(): void {
   ];
 
   const valid = navMap.filter((item): item is { section: Element; link: Element } => Boolean(item.section && item.link));
-  const hero = document.querySelector('#hero');
-  if (valid.length === 0 || !hero || !('IntersectionObserver' in window)) return;
+  const realms = document.querySelector('#realms');
+  if (valid.length === 0) return;
 
-  const observer = new IntersectionObserver(
-    () => {
-      const thresholdY = 140;
-      let active: Element | null = null;
-      valid.forEach(({ section, link }) => {
-        if (section.getBoundingClientRect().top <= thresholdY) {
-          active = link;
-        }
-      });
-      valid.forEach(({ link }) => {
-        link.classList.toggle('nav__link--active', link === active);
-      });
-    },
-    {
-      rootMargin: '-120px 0px -55% 0px',
-      threshold: [0, 0.2, 0.5],
+  let ticking = false;
+
+  const updateActiveNav = (): void => {
+    ticking = false;
+    const thresholdY = getFixedNavScrollOffset() + 48;
+    let active: Element | null = null;
+
+    for (const { section, link } of valid) {
+      const rect = section.getBoundingClientRect();
+      if (rect.top <= thresholdY && rect.bottom > thresholdY) {
+        active = link;
+      }
     }
-  );
 
-  observer.observe(hero);
-  valid.forEach(({ section }) => observer.observe(section));
+    if (realms && realms.getBoundingClientRect().top <= thresholdY) {
+      active = null;
+    }
+
+    valid.forEach(({ link }) => {
+      link.classList.toggle('nav__link--active', link === active);
+    });
+  };
+
+  const requestSync = (): void => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(updateActiveNav);
+  };
+
+  window.addEventListener('scroll', requestSync, { passive: true });
+  window.addEventListener('resize', requestSync, { passive: true });
+  updateActiveNav();
 }
 
 function initTocActiveState(): void {

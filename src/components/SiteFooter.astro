@@ -13,6 +13,8 @@ interface Props {
 }
 
 const { links } = Astro.props;
+const researchLinks = links.filter((link) => !link.external);
+const orgLinks = links.filter((link) => link.external);
 ---
 
 <footer class="footer">
@@ -25,30 +27,53 @@ const { links } = Astro.props;
           <span class="footer__logo-sub">Research</span>
         </a>
         <p class="footer__tagline">
-          Formal proofs in Lean 4, counterfactual falsification on NVIDIA silicon, and world-model foundations for Realms.
+          Formal proofs in Lean 4, counterfactual falsification on NVIDIA silicon, and world-model foundations powering Realms.
         </p>
-        <p class="footer__copy">&copy; 2026 Enemites. All rights reserved.</p>
       </div>
 
-      <div class="footer__nav-col">
-        <p class="footer__nav-heading">Directory</p>
-        <div class="footer__links">
-          {
-            links.map((link) => (
-              <a
-                href={link.href}
-                class="footer__link"
-                id={link.id}
-                target={link.external ? '_blank' : undefined}
-                rel={link.external ? 'noopener noreferrer' : undefined}
-              >
-                <span>{link.label}</span>
-                {link.external && <span class="footer__link-ext" aria-hidden="true">&nearr;</span>}
-              </a>
-            ))
-          }
-        </div>
+      <div class="footer__columns">
+        {
+          researchLinks.length > 0 && (
+            <div class="footer__nav-col">
+              <p class="footer__nav-heading">Research</p>
+              <div class="footer__links">
+                {researchLinks.map((link) => (
+                  <a href={link.href} class="footer__link" id={link.id}>
+                    <span>{link.label}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )
+        }
+
+        {
+          orgLinks.length > 0 && (
+            <div class="footer__nav-col">
+              <p class="footer__nav-heading">Organization</p>
+              <div class="footer__links">
+                {orgLinks.map((link) => (
+                  <a
+                    href={link.href}
+                    class="footer__link"
+                    id={link.id}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>{link.label}</span>
+                    <span class="footer__link-ext" aria-hidden="true">&nearr;</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )
+        }
       </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; 2026 Enemites. All rights reserved.</p>
+      <p class="footer__colophon">Formal Verification &middot; Empirical Silicon Telemetry</p>
     </div>
   </div>
 </footer>

@@ -12,9 +12,14 @@ const { step, stagger = 0 } = Astro.props;
 <article class="methodology__item animate-on-scroll" style={`--stagger: ${stagger};`}>
   <div class="methodology__node-row" aria-hidden="true">
     <span class="methodology__numeral">{step.index}</span>
+    <span class="methodology__rail-line"></span>
     <span class="methodology__node-dot"></span>
   </div>
   <div class="methodology__step-label">{step.step}</div>
   <h3 class="methodology__step-title">{step.title}</h3>
   <p class="methodology__step-desc">{step.description}</p>
+  <div class="methodology__artifact">
+    <span class="methodology__artifact-key">Output</span>
+    <span class="methodology__artifact-val">{step.artifact}</span>
+  </div>
 </article>
