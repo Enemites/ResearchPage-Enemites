@@ -2,11 +2,12 @@
 import iconUrl from '../icon.svg';
 
 interface Props {
-  activeItem?: 'publications' | 'methodology';
+  activeItem?: 'research' | 'publications' | 'methodology';
   scrolled?: boolean;
 }
 
 const { activeItem, scrolled = false } = Astro.props;
+const researchClass = ['nav__link', activeItem === 'research' ? 'nav__link--active' : ''].filter(Boolean).join(' ');
 const pubClass = ['nav__link', activeItem === 'publications' ? 'nav__link--active' : ''].filter(Boolean).join(' ');
 const methodClass = ['nav__link', activeItem === 'methodology' ? 'nav__link--active' : ''].filter(Boolean).join(' ');
 ---
@@ -24,8 +25,9 @@ const methodClass = ['nav__link', activeItem === 'methodology' ? 'nav__link--act
     </a>
 
     <nav class="nav__links" aria-label="Primary">
-      <a href="/#publications" class={pubClass} id="nav-publications">Publications</a>
-      <a href="/#results" class="nav__link" id="nav-results">Results</a>
+      <a href="/#research" class={researchClass} id="nav-research">Research</a>
+      <a href="/#collective" class="nav__link" id="nav-collective">Collective</a>
+      <a href="/#publications" class={pubClass} id="nav-publications">Work</a>
       <a href="/#methodology" class={methodClass} id="nav-methodology">Methodology</a>
       <a href="https://enemites.com/profile" target="_blank" rel="noopener noreferrer" class="nav__link">Enemites</a>
       <a href="https://enemites.com/realms" target="_blank" rel="noopener noreferrer" class="nav__link nav__link--cta" id="nav-cta">
@@ -49,8 +51,9 @@ const methodClass = ['nav__link', activeItem === 'methodology' ? 'nav__link--act
 
   <div class="nav__mobile-menu" id="nav-mobile-menu" aria-hidden="true">
     <div class="nav__mobile-inner">
-      <a href="/#publications" class={pubClass}>Publications</a>
-      <a href="/#results" class="nav__link">Results</a>
+      <a href="/#research" class={researchClass}>Research</a>
+      <a href="/#collective" class="nav__link">Collective</a>
+      <a href="/#publications" class={pubClass}>Work</a>
       <a href="/#methodology" class={methodClass}>Methodology</a>
       <a href="https://enemites.com/profile" target="_blank" rel="noopener noreferrer" class="nav__link">
         <span>Enemites</span>

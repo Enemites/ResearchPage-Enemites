@@ -13,7 +13,7 @@ interface Props {
   ogDescription?: string;
   ogType?: 'website' | 'article';
   ogUrl?: string;
-  activeNav?: 'publications' | 'methodology';
+  activeNav?: 'research' | 'publications' | 'methodology';
   navScrolled?: boolean;
   footerLinks?: FooterLink[];
 }
@@ -29,8 +29,9 @@ const {
   activeNav,
   navScrolled = false,
   footerLinks = [
-    { href: '/#publications', label: 'Publications' },
-    { href: '/#results', label: 'Empirical Results' },
+    { href: '/#research', label: 'Research Areas' },
+    { href: '/#collective', label: 'Collective' },
+    { href: '/#publications', label: 'Selected Work' },
     { href: '/#methodology', label: 'Methodology' },
     { href: 'https://enemites.com/profile', label: 'Profile', id: 'footer-profile', external: true },
     { href: 'https://enemites.com/realms', label: 'Realms', id: 'footer-realms', external: true },

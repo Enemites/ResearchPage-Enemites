@@ -1,14 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { empiricalResults, methodologyPrinciples, researchPapers } from '../content/home';
+import {
+  collectiveStages,
+  empiricalResults,
+  methodologyPrinciples,
+  researchAreas,
+  researchPapers,
+} from '../content/home';
 ---
 
 <BaseLayout
   title="Enemites Research"
-  description="Foundational AI systems research from Enemites: GPU-native local plasticity, hard-isolated parallel streams, and world models formally proved in Lean 4 and verified on silicon."
-  keywords="Enemites, Enemites Research, Realms, SPRINT-LP, local plasticity, world models, Lean 4, GPU kernels, AI research"
+  description="Enemites Research is a research-driven collective building foundational AI architectures, world-model simulation engines, and verified cognitive infrastructure—from formal proof to live silicon and Realms."
+  keywords="Enemites, Enemites Research, Realms, World Models, Cognitive Infrastructure, SPRINT-LP, Local Plasticity, Lean 4, AI Research"
   ogTitle="Enemites Research"
-  ogDescription="Foundational AI systems proved in Lean 4 and verified on live silicon before entering Realms."
+  ogDescription="Seeking ground truth for the next generation of cognitive systems—from formal proof and live silicon to Realms."
   ogUrl="https://research.enemites.com"
 >
   <main class="home-page" id="main-content">
@@ -16,16 +22,20 @@ import { empiricalResults, methodologyPrinciples, researchPapers } from '../cont
       <div class="container">
         <div class="hero__grid">
           <div class="hero__copy">
-            <p class="hero__eyebrow">Enemites Research</p>
+            <p class="hero__eyebrow">Enemites Research Lab</p>
             <h1 class="hero__title">
-              Foundational AI systems proved in math and verified on silicon.
+              Seeking ground truth for the next generation of cognitive systems.
             </h1>
             <p class="hero__subtitle">
-              We study GPU-native local plasticity, hard-isolated parallel streams, and world-model dynamics—formalized in Lean 4 and falsified on live NVIDIA hardware before entering Realms.
+              Enemites is a research-driven collective building foundational AI architectures, world-model simulation engines, and verified cognitive infrastructure—from formal mathematics to live silicon and Realms.
             </p>
             <div class="hero__actions">
-              <a href="/papers/sprint-lp/" class="btn-solid" id="hero-cta-papers">
-                <span>Read SPRINT-LP Preprint</span>
+              <a href="#research" class="btn-solid" id="hero-cta-research">
+                <span>Explore Research Areas</span>
+                <span aria-hidden="true">&darr;</span>
+              </a>
+              <a href="#publications" class="text-link text-link--primary" id="hero-cta-work">
+                <span>Selected Work</span>
                 <span aria-hidden="true">&rarr;</span>
               </a>
               <a
@@ -35,7 +45,7 @@ import { empiricalResults, methodologyPrinciples, researchPapers } from '../cont
                 class="text-link"
                 id="hero-cta-realms"
               >
-                <span>Explore Realms</span>
+                <span>Realms</span>
                 <span aria-hidden="true">&nearr;</span>
               </a>
             </div>
@@ -56,12 +66,112 @@ import { empiricalResults, methodologyPrinciples, researchPapers } from '../cont
       </div>
     </section>
 
+    <section class="ed-section" id="research">
+      <div class="container">
+        <div class="ed-section__intro">
+          <div class="ed-section__intro-left">
+            <p class="ed-section__kicker">Research Agendas</p>
+            <h2 class="ed-section__display">Three programs from first principles to living environments.</h2>
+          </div>
+          <p class="ed-section__lead">
+            Our research spans silicon-native neural dynamics, causal world-model simulation, and formal verification. Individual papers mark milestones along these longer arcs.
+          </p>
+        </div>
+
+        <div class="research-areas">
+          {
+            researchAreas.map((area) => (
+              <article class="research-area" id={area.id}>
+                <div class="research-area__art">
+                  <img
+                    src={area.image}
+                    alt={area.imageAlt}
+                    width={area.imageWidth}
+                    height={area.imageHeight}
+                    loading="lazy"
+                    decoding="async"
+                    class="research-area__img"
+                  />
+                </div>
+                <div class="research-area__meta">
+                  <span class="research-area__index">{area.index}</span>
+                  <span class="research-area__focus">{area.focus}</span>
+                </div>
+                <h3 class="research-area__title">{area.title}</h3>
+                <p class="research-area__desc">{area.description}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="collective-band" id="collective">
+      <div class="container">
+        <div class="collective-band__top">
+          <div class="collective-band__copy">
+            <div class="collective-band__brand">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 128 100"
+                fill="none"
+                class="collective-band__mark"
+                aria-hidden="true"
+              >
+                <g fill="currentColor">
+                  <path d="M 59.23 55.99 L 24.69 56.4 L 6.0 70.42 L 42.36 70.21 Z" />
+                  <path d="M 115.3 31.41 L 81.37 31.61 L 61.46 47.26 L 79.34 47.46 L 79.74 48.07 L 57.8 92.36 L 84.42 76.31 L 101.89 45.43 Z" />
+                  <path d="M 12.91 47.46 L 46.83 46.85 L 48.46 46.04 L 66.74 31.41 L 35.66 31.41 L 33.83 31.82 L 31.39 33.04 Z" />
+                  <path d="M 122.0 7.64 L 100.47 7.85 L 95.59 12.52 L 85.84 22.88 L 106.97 22.88 L 108.8 22.47 L 110.42 21.25 Z" />
+                  <path d="M 23.47 24.5 L 32.41 23.08 L 71.01 22.88 L 90.11 7.64 L 47.44 7.64 L 45.41 8.05 L 41.75 9.88 Z" />
+                </g>
+              </svg>
+              <span class="collective-band__eyebrow">Enemites Collective</span>
+            </div>
+
+            <h2 class="collective-band__title">
+              Built as one continuous arc from mathematical truth to human capability.
+            </h2>
+
+            <p class="collective-band__desc">
+              We do not separate theoretical proof, hardware engineering, and applied simulation into disconnected silos. Enemites operates as a tight research-and-systems collective where verified mechanisms become the living foundation of Realms.
+            </p>
+          </div>
+
+          <div class="collective-band__visual" aria-hidden="true">
+            <canvas
+              id="enemites-brand-canvas"
+              class="collective-band__canvas"
+              width="720"
+              height="420"
+            ></canvas>
+          </div>
+        </div>
+
+        <ol class="discipline-strip" aria-label="Enemites Research Discipline">
+          {
+            collectiveStages.map((stage) => (
+              <li class="discipline-strip__item">
+                <div class="discipline-strip__head">
+                  <span class="discipline-strip__step">{stage.step}</span>
+                  <span class="discipline-strip__label">{stage.label}</span>
+                </div>
+                <p class="discipline-strip__summary">{stage.summary}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
     <section class="ed-section" id="publications">
       <div class="container">
         <div class="ed-grid">
           <div class="ed-grid__aside">
-            <h2 class="ed-section__heading">Publications</h2>
-            <p class="ed-section__note">Technical preprints, formal proofs, and reproducible hardware evaluations.</p>
+            <h2 class="ed-section__heading">Selected Work</h2>
+            <p class="ed-section__note">
+              Published preprints, formal proofs, and reproducible hardware evaluations emerging from our research agendas.
+            </p>
           </div>
 
           <div class="ed-grid__main">
@@ -105,9 +215,10 @@ import { empiricalResults, methodologyPrinciples, researchPapers } from '../cont
       <div class="container">
         <div class="ed-grid">
           <div class="ed-grid__aside">
-            <h2 class="ed-section__heading">Empirical Results</h2>
+            <p class="ed-section__kicker">Featured Artifact &middot; ER-2026-01</p>
+            <h2 class="ed-section__heading">SPRINT-LP Hardware Validation</h2>
             <p class="ed-section__note">
-              Measured directly on Kaggle NVIDIA T4 &amp; T4&times;2 (Turing <code>sm_75</code>) with NVML hardware energy counters across five falsification iterations (v1&ndash;v5).
+              Representative empirical evidence from our Cognitive Infrastructure preprint—measured directly on Kaggle NVIDIA T4 &amp; T4&times;2 (Turing <code>sm_75</code>) with NVML hardware energy counters.
             </p>
           </div>
 
@@ -239,7 +350,6 @@ import { empiricalResults, methodologyPrinciples, researchPapers } from '../cont
                     </pattern>
                   </defs>
 
-                  <!-- Top group: Sync Global BP (41.82 ms) -->
                   <text x="48" y="20" fill="#595E56" font-family="JetBrains Mono, monospace" font-size="9">
                     Sync Global BP
                   </text>
@@ -250,15 +360,13 @@ import { empiricalResults, methodologyPrinciples, researchPapers } from '../cont
                   <text x="40" y="42" fill="#595E56" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="end">GPU 0</text>
                   <text x="40" y="68" fill="#595E56" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="end">GPU 1</text>
 
-                  <!-- GPU 0 Sync row: FWD(76) + IDLE BUBBLE(164) + BWD(76) = 316 -->
                   <rect x="48" y="29" width="76" height="19" rx="2" fill="#1F2420" fill-opacity="0.78" />
                   <text x="86" y="41.5" fill="#F5F2EB" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">FWD 0</text>
                   <rect x="126" y="29" width="160" height="19" rx="2" fill="url(#bubbleHatch)" stroke="#1F2420" stroke-opacity="0.24" stroke-dasharray="2 2" />
-                  <text x="206" y="41.5" fill="#595E56" font-family="JetBrains Mono, monospace" font-size="7.8" text-anchor="middle">Backward Lock · Idle Bubble</text>
+                  <text x="206" y="41.5" fill="#595E56" font-family="JetBrains Mono, monospace" font-size="7.8" text-anchor="middle">Backward Lock &middot; Idle Bubble</text>
                   <rect x="288" y="29" width="76" height="19" rx="2" fill="#1F2420" fill-opacity="0.58" />
                   <text x="326" y="41.5" fill="#F5F2EB" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">BWD 0</text>
 
-                  <!-- GPU 1 Sync row: IDLE(76) + FWD(78) + BWD(80) + IDLE(76) -->
                   <rect x="48" y="55" width="76" height="19" rx="2" fill="url(#bubbleHatch)" stroke="#1F2420" stroke-opacity="0.2" stroke-dasharray="2 2" />
                   <rect x="126" y="55" width="79" height="19" rx="2" fill="#1F2420" fill-opacity="0.78" />
                   <text x="165.5" y="67.5" fill="#F5F2EB" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">FWD 1</text>
@@ -266,10 +374,8 @@ import { empiricalResults, methodologyPrinciples, researchPapers } from '../cont
                   <text x="246.5" y="67.5" fill="#F5F2EB" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">BWD 1</text>
                   <rect x="288" y="55" width="76" height="19" rx="2" fill="url(#bubbleHatch)" stroke="#1F2420" stroke-opacity="0.2" stroke-dasharray="2 2" />
 
-                  <!-- Divider rule -->
                   <line x1="48" y1="90" x2="364" y2="90" stroke="#D5D0C4" stroke-width="0.9" />
 
-                  <!-- Bottom group: SPRINT-LP Async (16.96 ms, 2.47x) -->
                   <text x="48" y="109" fill="#1F2420" font-family="JetBrains Mono, monospace" font-size="9" font-weight="500">
                     SPRINT-LP Async Local Pipeline
                   </text>
@@ -280,22 +386,20 @@ import { empiricalResults, methodologyPrinciples, researchPapers } from '../cont
                   <text x="40" y="131" fill="#1F2420" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="end">GPU 0</text>
                   <text x="40" y="157" fill="#1F2420" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="end">GPU 1</text>
 
-                  <!-- Continuous overlapping steps (each step ~128px = 40.5% of 316px sync width) -->
                   <rect x="48" y="118" width="128" height="19" rx="2" fill="#9E442A" />
-                  <text x="112" y="130.5" fill="#FAF8F3" font-family="JetBrains Mono, monospace" font-size="7.8" text-anchor="middle">Step t · Local F+B</text>
+                  <text x="112" y="130.5" fill="#FAF8F3" font-family="JetBrains Mono, monospace" font-size="7.8" text-anchor="middle">Step t &middot; Local F+B</text>
                   <rect x="178" y="118" width="128" height="19" rx="2" fill="#9E442A" fill-opacity="0.72" />
-                  <text x="242" y="130.5" fill="#FAF8F3" font-family="JetBrains Mono, monospace" font-size="7.8" text-anchor="middle">Step t+1 · Local F+B</text>
+                  <text x="242" y="130.5" fill="#FAF8F3" font-family="JetBrains Mono, monospace" font-size="7.8" text-anchor="middle">Step t+1 &middot; Local F+B</text>
                   <rect x="308" y="118" width="56" height="19" rx="2" fill="#9E442A" fill-opacity="0.45" />
                   <text x="336" y="130.5" fill="#FAF8F3" font-family="JetBrains Mono, monospace" font-size="7.8" text-anchor="middle">t+2</text>
 
                   <rect x="48" y="144" width="128" height="19" rx="2" fill="#1F2420" />
-                  <text x="112" y="156.5" fill="#FAF8F3" font-family="JetBrains Mono, monospace" font-size="7.8" text-anchor="middle">Step t-1 · Local F+B</text>
+                  <text x="112" y="156.5" fill="#FAF8F3" font-family="JetBrains Mono, monospace" font-size="7.8" text-anchor="middle">Step t-1 &middot; Local F+B</text>
                   <rect x="178" y="144" width="128" height="19" rx="2" fill="#1F2420" fill-opacity="0.76" />
-                  <text x="242" y="156.5" fill="#FAF8F3" font-family="JetBrains Mono, monospace" font-size="7.8" text-anchor="middle">Step t · Local F+B</text>
+                  <text x="242" y="156.5" fill="#FAF8F3" font-family="JetBrains Mono, monospace" font-size="7.8" text-anchor="middle">Step t &middot; Local F+B</text>
                   <rect x="308" y="144" width="56" height="19" rx="2" fill="#1F2420" fill-opacity="0.48" />
                   <text x="336" y="156.5" fill="#FAF8F3" font-family="JetBrains Mono, monospace" font-size="7.8" text-anchor="middle">t+1</text>
 
-                  <!-- Time axis -->
                   <line x1="48" y1="175" x2="364" y2="175" stroke="#1F2420" stroke-opacity="0.3" stroke-width="0.9" />
                   <line x1="176" y1="171" x2="176" y2="179" stroke="#9E442A" stroke-width="1.2" />
                   <text x="48" y="191" fill="#595E56" font-family="JetBrains Mono, monospace" font-size="8.5">0 ms</text>
@@ -338,25 +442,23 @@ import { empiricalResults, methodologyPrinciples, researchPapers } from '../cont
 
     <section class="ed-section ed-section--closing" id="realms">
       <div class="container">
-        <div class="ed-grid">
-          <div class="ed-grid__aside">
-            <h2 class="ed-section__heading">Applied Systems</h2>
-          </div>
-
-          <div class="ed-grid__main">
-            <h3 class="closing__title">Translating verified models into Realms.</h3>
+        <div class="realms-split">
+          <div class="realms-split__copy">
+            <p class="ed-section__kicker">Applied Systems &middot; Realms</p>
+            <h2 class="closing__title">Intelligent environments built for human capability.</h2>
             <p class="closing__desc">
-              Realms is Enemites&rsquo; adaptive AI world-model simulation environment—bringing our work on local plasticity and structured neural dynamics into interactive environments where every action produces grounded consequences.
+              Realms is Enemites&rsquo; adaptive world-model simulation environment—translating our research in local plasticity, formal reliability, and grounded dynamics into interactive worlds where every action yields logical depth and continuous adaptation.
             </p>
             <div class="closing__actions">
               <a
                 href="https://enemites.com/realms"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-link text-link--primary"
+                class="btn-solid"
                 id="realms-cta"
               >
-                Explore Realms <span aria-hidden="true">&nearr;</span>
+                <span>Explore Realms</span>
+                <span aria-hidden="true">&nearr;</span>
               </a>
               <a
                 href="https://enemites.com/profile"
@@ -364,9 +466,22 @@ import { empiricalResults, methodologyPrinciples, researchPapers } from '../cont
                 rel="noopener noreferrer"
                 class="text-link"
               >
-                About Enemites <span aria-hidden="true">&nearr;</span>
+                <span>About Enemites</span>
+                <span aria-hidden="true">&nearr;</span>
               </a>
             </div>
+          </div>
+
+          <div class="realms-split__visual" aria-hidden="true">
+            <img
+              src="/images/realms-world.webp"
+              alt=""
+              width="920"
+              height="646"
+              loading="lazy"
+              decoding="async"
+              class="realms-split__img"
+            />
           </div>
         </div>
       </div>
